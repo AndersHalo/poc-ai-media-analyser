@@ -419,15 +419,28 @@ Provide a brief description (2-3 sentences) of the overall personality profile."
     ])
     combined_summary["personality"] = personality_response.content.strip()
     
-    # Get overall opinion
+    # Get overall opinion (including web search results)
+    # Format web search results for the prompt
+    web_search_context = ""
+    if all_web_searches:
+        web_search_items = []
+        for ws in all_web_searches[:5]:  # Limit to top 5 results
+            if isinstance(ws, dict) and "note" not in ws:
+                title = ws.get("title", "")
+                content = ws.get("content", "")
+                if title or content:
+                    web_search_items.append(f"  - {title}: {content[:200]}")
+        if web_search_items:
+            web_search_context = f"\n\nAdditional context from web search:\n{chr(10).join(web_search_items)}"
+    
     opinion_prompt = f"""Based on {len(all_analyses)} Reddit posts about related topics,
     provide a thoughtful overall opinion or perspective. Consider the individual opinions:
-{chr(10).join([f"- {p['title']}: {p['opinion'][:150]}..." for p in combined_data['posts']])}
+{chr(10).join([f"- {p['title']}: {p['opinion'][:150]}..." for p in combined_data['posts']])}{web_search_context}
 
-Provide a balanced, thoughtful opinion (2-3 sentences) about the collection of posts."""
+Provide a balanced, thoughtful opinion that takes into account both the Reddit post discussions AND the additional context from web search results."""
     
     opinion_response = llm.invoke([
-        SystemMessage(content="You are a thoughtful commentator."),
+        SystemMessage(content="You are a thoughtful commentator. When forming your opinion, consider both the Reddit post content and any additional context from web search results."),
         HumanMessage(content=opinion_prompt)
     ])
     combined_summary["opinion"] = opinion_response.content.strip()
