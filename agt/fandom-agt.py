@@ -83,8 +83,9 @@ class FandomData(BaseModel):
 
 class FandomAnalysisState(TypedDict):
     """State for the fandom analysis workflow"""
-    input_file_path: str  # Path to the input JSON file
-    input_data: Dict[str, Any]  # Loaded JSON data
+    input_file_path: str  # Path to the input JSON file (legacy, not used)
+    input_file_paths: List[Path]  # List of paths to all input JSON files
+    input_data: Dict[str, Any]  # Metadata about input files
     main_topic: Dict[str, Any]  # Identified main topic
     web_search_results: str  # Results from Tavily search
     messages: Annotated[Sequence[BaseMessage], add_messages]
@@ -93,6 +94,7 @@ class FandomAnalysisState(TypedDict):
     demographics: Dict[str, Any]  # Demographics data
     interests: Dict[str, Any]  # Interests data
     fandom_data: Dict[str, Any]  # Complete fandom data
+    explanations: Dict[str, Any]  # Explanation metadata for each extraction step
     output_dir: str  # Output directory path
     current_node: str
 
@@ -127,6 +129,43 @@ def create_vectorstore_from_data(data: dict) -> InMemoryVectorStore:
     return vectorstore
 
 
+def create_vectorstore_from_multiple_files(file_paths: List[Path]) -> InMemoryVectorStore:
+    """Create a vectorstore from multiple JSON files"""
+    print("  [Node] Creating embeddings and vectorstore from multiple files...")
+    
+    all_chunks = []
+    
+    for file_path in file_paths:
+        try:
+            data = read_input_file(file_path)
+            # Convert JSON data to text for embedding
+            text_content = json.dumps(data, indent=2)
+            
+            # Add file context to the text
+            text_with_context = f"File: {file_path.name}\n{text_content}"
+            
+            # Split text into chunks
+            text_splitter = RecursiveCharacterTextSplitter(
+                chunk_size=1000,
+                chunk_overlap=200,
+                length_function=len,
+            )
+            chunks = text_splitter.split_text(text_with_context)
+            all_chunks.extend(chunks)
+            
+        except Exception as e:
+            print(f"  [Warning] Error processing {file_path.name}: {e}")
+            continue
+    
+    if not all_chunks:
+        raise Exception("No chunks created from input files")
+    
+    # Create vectorstore with all chunks
+    vectorstore = InMemoryVectorStore.from_texts(all_chunks, embeddings)
+    
+    return vectorstore
+
+
 def get_relevant_context(vectorstore: InMemoryVectorStore, query: str, k: int = 5) -> str:
     """Retrieve relevant context from vectorstore for a query"""
     if vectorstore is None:
@@ -142,29 +181,27 @@ def get_relevant_context(vectorstore: InMemoryVectorStore, query: str, k: int = 
 
 
 def initialize_fandom(state: FandomAnalysisState) -> FandomAnalysisState:
-    """Initialize fandom processing: read JSON and create vectorstore"""
+    """Initialize fandom processing: create vectorstore from all input files"""
     print("  [Node] Initializing fandom processing...")
     
-    input_file_path = state.get("input_file_path")
-    if input_file_path is None:
-        print("  [Error] No input_file_path in state")
+    # Get list of input file paths
+    input_file_paths = state.get("input_file_paths", [])
+    
+    if not input_file_paths:
+        print("  [Error] No input_file_paths in state")
         return state
     
-    input_file = Path(input_file_path)
+    print(f"  [Step] Creating vectorstore from {len(input_file_paths)} file(s)...")
     
-    # Read JSON input
-    print("  [Step] Reading JSON file...")
-    input_data = read_input_file(input_file)
+    # Create vectorstore from all files
+    vectorstore = create_vectorstore_from_multiple_files(input_file_paths)
+    print(f"  [OK] Vectorstore created with content from {len(input_file_paths)} file(s)")
     
-    if not input_data:
-        print(f"  [X] Error: No data loaded from {input_file.name}")
-        return state
-    
-    print(f"  [OK] Loaded JSON data from {input_file.name}")
-    
-    # Create vectorstore for embeddings
-    vectorstore = create_vectorstore_from_data(input_data)
-    print("  [OK] Vectorstore created")
+    # Store a simple representation of input data for reference (not used for processing)
+    input_data = {
+        "source_files": [str(p) for p in input_file_paths],
+        "total_files": len(input_file_paths)
+    }
     
     return {
         **state,
@@ -182,20 +219,19 @@ def identify_main_topic(state: FandomAnalysisState) -> FandomAnalysisState:
     messages = list(state.get("messages", []))
     
     # Get relevant context about the main topic
-    topic_context = get_relevant_context(vectorstore, "main topic entertainment asset movie TV show book game franchise", k=10)
-    
-    # Convert input data to readable text
-    input_text = json.dumps(input_data, indent=2)
+    search_query = "main topic entertainment asset movie TV show book game franchise"
+    topic_context = get_relevant_context(vectorstore, search_query, k=10)
     
     # Use structured output LLM
     structured_llm = llm.with_structured_output(MainTopicIdentification)
     
-    prompt = f"""Analyze the following JSON data and identify the main entertainment asset (movie, TV show, book, game, etc.) that this content is about.
+    total_files = input_data.get("total_files", 1)
+    
+    prompt = f"""Analyze the content from {total_files} JSON file(s) and identify the main entertainment asset (movie, TV show, book, game, etc.) that this content is about.
 
-Input Data:
-{input_text[:2000]}...
+The content has been loaded from multiple JSON files. Use the relevant context below which contains information from all files.
 
-Relevant context:
+Relevant context from all files:
 {topic_context if topic_context else "No specific context found."}
 
 Identify:
@@ -203,11 +239,21 @@ Identify:
 - franchise: The franchise or series this asset belongs to
 - description: A brief description of what this entertainment asset is about (2-3 sentences)
 
-If the data contains multiple topics, identify the PRIMARY or most prominent one."""
+If the data contains multiple topics, identify the PRIMARY or most prominent one based on all the files combined."""
+    
+    explanations = state.get("explanations", {})
     
     try:
         result = structured_llm.invoke(prompt)
         main_topic = result.model_dump()
+        
+        # Store explanation metadata
+        explanations["main_topic"] = {
+            "search_query": search_query,
+            "context_used": topic_context[:2000] if topic_context else "No context found",  # Store first 2000 chars
+            "context_length": len(topic_context) if topic_context else 0,
+            "total_files": total_files
+        }
         
         response_msg = HumanMessage(content=f"Identified main topic: {main_topic.get('name', 'Unknown')}")
         messages.append(response_msg)
@@ -223,6 +269,11 @@ If the data contains multiple topics, identify the PRIMARY or most prominent one
             "franchise": "Unknown",
             "description": "Could not identify the main topic"
         }
+        explanations["main_topic"] = {
+            "search_query": search_query,
+            "context_used": topic_context[:2000] if topic_context else "No context found",
+            "error": str(e)
+        }
         try:
             response = llm.invoke(prompt)
             messages.append(response)
@@ -233,6 +284,7 @@ If the data contains multiple topics, identify the PRIMARY or most prominent one
         **state,
         "messages": messages,
         "main_topic": main_topic,
+        "explanations": explanations,
         "current_node": "identify_main_topic"
     }
 
@@ -299,34 +351,45 @@ def extract_identity(state: FandomAnalysisState) -> FandomAnalysisState:
     messages = list(state.get("messages", []))
     
     # Get relevant context
-    identity_context = get_relevant_context(vectorstore, "values beliefs symbols identity community culture", k=10)
+    search_query = "values beliefs symbols identity community culture"
+    identity_context = get_relevant_context(vectorstore, search_query, k=10)
     
     # Use structured output LLM
     structured_llm = llm.with_structured_output(IdentityData)
     
-    input_text = json.dumps(input_data, indent=2)
+    total_files = input_data.get("total_files", 1)
     
-    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract identity information about the fandom.
+    prompt = f"""Based on the content from {total_files} JSON file(s) about {main_topic.get('name', 'the entertainment asset')}, extract identity information about the fandom.
 
-Input Data:
-{input_text[:2000]}...
+The content has been loaded from multiple JSON files. Use the relevant context below which contains information from all files.
 
 Web Search Results:
 {web_search_results[:1500] if web_search_results else "No additional web information available."}
 
-Relevant context:
+Relevant context from all files:
 {identity_context if identity_context else "No specific context found."}
 
 Extract:
-- core_values: List of core values that define this fandom (what they believe in, what matters to them)
-- symbols: Key symbols, icons, or visual elements associated with this fandom
-- self_identification: How members of this fandom identify themselves (2-3 sentences describing their community identity)
+- core_values: List of core values that define this fandom (what they believe in, what matters to them) - consider all files
+- symbols: Key symbols, icons, or visual elements associated with this fandom - consider all files
+- self_identification: How members of this fandom identify themselves (2-3 sentences describing their community identity) - consider all files
 
-Be specific and detailed based on the available information."""
+Be specific and detailed based on all available information from all files."""
+    
+    explanations = state.get("explanations", {})
     
     try:
         result = structured_llm.invoke(prompt)
         identity = result.model_dump()
+        
+        # Store explanation metadata
+        explanations["identity"] = {
+            "search_query": search_query,
+            "context_used": identity_context[:2000] if identity_context else "No context found",
+            "context_length": len(identity_context) if identity_context else 0,
+            "web_search_used": bool(web_search_results),
+            "web_search_length": len(web_search_results) if web_search_results else 0
+        }
         
         response_msg = HumanMessage(content="Extracted identity information")
         messages.append(response_msg)
@@ -342,6 +405,11 @@ Be specific and detailed based on the available information."""
             "symbols": "Not specified",
             "self_identification": "Not specified"
         }
+        explanations["identity"] = {
+            "search_query": search_query,
+            "context_used": identity_context[:2000] if identity_context else "No context found",
+            "error": str(e)
+        }
         try:
             response = llm.invoke(prompt)
             messages.append(response)
@@ -352,6 +420,7 @@ Be specific and detailed based on the available information."""
         **state,
         "messages": messages,
         "identity": identity,
+        "explanations": explanations,
         "current_node": "extract_identity"
     }
 
@@ -367,34 +436,45 @@ def extract_demographics(state: FandomAnalysisState) -> FandomAnalysisState:
     messages = list(state.get("messages", []))
     
     # Get relevant context
-    demographics_context = get_relevant_context(vectorstore, "age demographics gender location geography distribution audience", k=10)
+    search_query = "age demographics gender location geography distribution audience"
+    demographics_context = get_relevant_context(vectorstore, search_query, k=10)
     
     # Use structured output LLM
     structured_llm = llm.with_structured_output(DemographicsData)
     
-    input_text = json.dumps(input_data, indent=2)
+    total_files = input_data.get("total_files", 1)
     
-    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract demographics information about the fandom.
+    prompt = f"""Based on the content from {total_files} JSON file(s) about {main_topic.get('name', 'the entertainment asset')}, extract demographics information about the fandom.
 
-Input Data:
-{input_text[:2000]}...
+The content has been loaded from multiple JSON files. Use the relevant context below which contains information from all files.
 
 Web Search Results:
 {web_search_results[:1500] if web_search_results else "No additional web information available."}
 
-Relevant context:
+Relevant context from all files:
 {demographics_context if demographics_context else "No specific context found."}
 
 Extract:
-- age_ranges: List of age ranges that represent this fandom (e.g., "18-25", "25-35", "all ages", "teens and adults")
-- geographical_distribution: List of regions or countries where this fandom is prominent
-- gender_distribution: Breakdown of gender distribution (male, female, other) - provide percentages or descriptions
+- age_ranges: List of age ranges that represent this fandom (e.g., "18-25", "25-35", "all ages", "teens and adults") - consider all files
+- geographical_distribution: List of regions or countries where this fandom is prominent - consider all files
+- gender_distribution: Breakdown of gender distribution (male, female, other) - provide percentages or descriptions - consider all files
 
-If specific data is not available, make reasonable inferences based on the content and topic."""
+If specific data is not available, make reasonable inferences based on all content from all files."""
+    
+    explanations = state.get("explanations", {})
     
     try:
         result = structured_llm.invoke(prompt)
         demographics = result.model_dump()
+        
+        # Store explanation metadata
+        explanations["demographics"] = {
+            "search_query": search_query,
+            "context_used": demographics_context[:2000] if demographics_context else "No context found",
+            "context_length": len(demographics_context) if demographics_context else 0,
+            "web_search_used": bool(web_search_results),
+            "web_search_length": len(web_search_results) if web_search_results else 0
+        }
         
         response_msg = HumanMessage(content="Extracted demographics information")
         messages.append(response_msg)
@@ -414,6 +494,11 @@ If specific data is not available, make reasonable inferences based on the conte
                 "other": "Not specified"
             }
         }
+        explanations["demographics"] = {
+            "search_query": search_query,
+            "context_used": demographics_context[:2000] if demographics_context else "No context found",
+            "error": str(e)
+        }
         try:
             response = llm.invoke(prompt)
             messages.append(response)
@@ -424,6 +509,7 @@ If specific data is not available, make reasonable inferences based on the conte
         **state,
         "messages": messages,
         "demographics": demographics,
+        "explanations": explanations,
         "current_node": "extract_demographics"
     }
 
@@ -439,35 +525,46 @@ def extract_interests(state: FandomAnalysisState) -> FandomAnalysisState:
     messages = list(state.get("messages", []))
     
     # Get relevant context
-    interests_context = get_relevant_context(vectorstore, "topics themes characters eras story arcs social media platforms", k=10)
+    search_query = "topics themes characters eras story arcs social media platforms"
+    interests_context = get_relevant_context(vectorstore, search_query, k=10)
     
     # Use structured output LLM
     structured_llm = llm.with_structured_output(InterestsData)
     
-    input_text = json.dumps(input_data, indent=2)
+    total_files = input_data.get("total_files", 1)
     
-    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract interests information about the fandom.
+    prompt = f"""Based on the content from {total_files} JSON file(s) about {main_topic.get('name', 'the entertainment asset')}, extract interests information about the fandom.
 
-Input Data:
-{input_text[:2000]}...
+The content has been loaded from multiple JSON files. Use the relevant context below which contains information from all files.
 
 Web Search Results:
 {web_search_results[:1500] if web_search_results else "No additional web information available."}
 
-Relevant context:
+Relevant context from all files:
 {interests_context if interests_context else "No specific context found."}
 
 Extract:
-- main_topics: List of main topics or themes this fandom discusses (what they talk about, what interests them)
-- favorite_eras: List of favorite time periods, eras, or story arcs within the franchise
-- popular_characters: List of popular characters within this fandom
-- social_media: List of social media platforms or communities where this fandom is active (e.g., "Reddit", "Twitter", "Discord", "Tumblr")
+- main_topics: List of main topics or themes this fandom discusses (what they talk about, what interests them) - consider all files
+- favorite_eras: List of favorite time periods, eras, or story arcs within the franchise - consider all files
+- popular_characters: List of popular characters within this fandom - consider all files
+- social_media: List of social media platforms or communities where this fandom is active (e.g., "Reddit", "Twitter", "Discord", "Tumblr") - consider all files
 
-Be specific and detailed based on the available information."""
+Be specific and detailed based on all available information from all files."""
+    
+    explanations = state.get("explanations", {})
     
     try:
         result = structured_llm.invoke(prompt)
         interests = result.model_dump()
+        
+        # Store explanation metadata
+        explanations["interests"] = {
+            "search_query": search_query,
+            "context_used": interests_context[:2000] if interests_context else "No context found",
+            "context_length": len(interests_context) if interests_context else 0,
+            "web_search_used": bool(web_search_results),
+            "web_search_length": len(web_search_results) if web_search_results else 0
+        }
         
         response_msg = HumanMessage(content="Extracted interests information")
         messages.append(response_msg)
@@ -484,6 +581,11 @@ Be specific and detailed based on the available information."""
             "popular_characters": [],
             "social_media": []
         }
+        explanations["interests"] = {
+            "search_query": search_query,
+            "context_used": interests_context[:2000] if interests_context else "No context found",
+            "error": str(e)
+        }
         try:
             response = llm.invoke(prompt)
             messages.append(response)
@@ -494,6 +596,7 @@ Be specific and detailed based on the available information."""
         **state,
         "messages": messages,
         "interests": interests,
+        "explanations": explanations,
         "current_node": "extract_interests"
     }
 
@@ -578,29 +681,16 @@ Make the personality description rich and detailed, capturing the essence of thi
 
 
 def write_fandom_file(state: FandomAnalysisState) -> FandomAnalysisState:
-    """Read fandom_data from state, convert to JSON and write to file"""
-    print("  [Node] Writing fandom description to file...")
+    """Store fandom_data in state (no file write - will be written in batch at the end)"""
+    print("  [Node] Storing fandom description in state...")
     
     fandom_data = state.get("fandom_data", {})
-    input_file_path = state.get("input_file_path", "")
-    output_dir = state.get("output_dir")
     
-    if output_dir is None:
-        print("  [Warning] No output_dir in state, skipping file write")
+    if not fandom_data:
+        print("  [Warning] No fandom_data in state")
         return state
     
-    # Get input filename without extension for output filename
-    input_file = Path(input_file_path)
-    output_filename = f"{input_file.stem}_fandom.json"
-    output_path = Path(output_dir) / output_filename
-    
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    
-    # Convert Python data structure to JSON only here
-    with open(output_path, 'w', encoding='utf-8') as f:
-        json.dump(fandom_data, f, indent=2, ensure_ascii=False)
-    
-    print(f"  [OK] Written fandom description to {output_path}")
+    print("  [OK] Fandom description stored in state")
     
     return state
 
@@ -677,7 +767,7 @@ def create_workflow():
 
 
 def process_fandom_files(input_dir: Path, output_dir: Path):
-    """Process all JSON files in the input directory"""
+    """Read all JSON files and generate a single summary file based on all content"""
     input_dir = Path(input_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -689,48 +779,78 @@ def process_fandom_files(input_dir: Path, output_dir: Path):
         print(f"No JSON files found in {input_dir}")
         return
     
-    print(f"Found {len(input_files)} file(s) to process\n")
+    print(f"Found {len(input_files)} file(s) to process")
+    for input_file in input_files:
+        print(f"  - {input_file.name}")
+    print()
+    
+    print("=" * 60)
+    print("Processing all files to generate fandom summary...")
+    print("=" * 60 + "\n")
     
     # Create workflow
     workflow = create_workflow()
     
-    # Process each file
-    for i, input_file in enumerate(input_files, 1):
-        print(f"[{i}/{len(input_files)}] Processing: {input_file.name}")
-        
-        try:
-            # Initialize state
-            initial_state: FandomAnalysisState = {
-                "input_file_path": str(input_file),
-                "input_data": {},
-                "main_topic": {},
-                "web_search_results": "",
-                "messages": [],
-                "vectorstore": None,
-                "identity": {},
-                "demographics": {},
-                "interests": {},
-                "fandom_data": {},
-                "output_dir": str(output_dir),
-                "current_node": ""
-            }
-            
-            # Run workflow
-            print("\n  [Workflow] Starting fandom analysis workflow...")
-            result = workflow.invoke(initial_state)
-            
-            print(f"\n  [OK] Analysis complete:")
-            print(f"    - Main topic: {result.get('main_topic', {}).get('name', 'Unknown')}")
-            print(f"    - Fandom name: {result.get('fandom_data', {}).get('name', 'Unknown')}")
-            print(f"    - Output file: {output_dir / input_file.stem}_fandom.json\n")
-            
-        except Exception as e:
-            print(f"  [X] Error processing {input_file.name}: {e}\n")
-            import traceback
-            traceback.print_exc()
-            continue
+    # Initialize state with all file paths
+    # The vectorstore will be created from all files in initialize_fandom
+    initial_state: FandomAnalysisState = {
+        "input_file_path": "",  # Legacy, not used
+        "input_file_paths": input_files,  # List of all file paths
+        "input_data": {},  # Will be populated in initialize_fandom
+        "main_topic": {},
+        "web_search_results": "",
+        "messages": [],
+        "vectorstore": None,
+        "identity": {},
+        "demographics": {},
+        "interests": {},
+        "fandom_data": {},
+        "explanations": {},  # Will store explanation metadata for each extraction
+        "output_dir": str(output_dir),
+        "current_node": ""
+    }
     
-    print("All fandom files processed!")
+    # Run workflow once with all files
+    try:
+        print("  [Workflow] Starting fandom analysis workflow with all files...")
+        result = workflow.invoke(initial_state)
+        
+        # Get fandom data and explanations from result
+        fandom_data = result.get('fandom_data', {})
+        explanations = result.get('explanations', {})
+        
+        if fandom_data:
+            # Add metadata about source files
+            fandom_data['source_files'] = [f.name for f in input_files]
+            fandom_data['total_files_processed'] = len(input_files)
+            
+            # Add explanations to the output
+            fandom_data['explanations'] = explanations
+            
+            # Generate summary file
+            print("\n" + "=" * 60)
+            print("Generating summary file...")
+            print("=" * 60)
+            
+            output_path = output_dir / "fandom_summary.json"
+            
+            with open(output_path, 'w', encoding='utf-8') as f:
+                json.dump(fandom_data, f, indent=2, ensure_ascii=False)
+            
+            print(f"\n  [OK] Summary file generated: {output_path}")
+            print(f"    - Main topic: {result.get('main_topic', {}).get('name', 'Unknown')}")
+            print(f"    - Fandom name: {fandom_data.get('name', 'Unknown')}")
+            print(f"    - Total files processed: {len(input_files)}")
+        else:
+            print("\n  [Warning] No fandom data generated")
+        
+    except Exception as e:
+        print(f"\n  [X] Error processing files: {e}")
+        import traceback
+        traceback.print_exc()
+        return
+    
+    print("\nAll fandom files processed!")
 
 
 def main():
