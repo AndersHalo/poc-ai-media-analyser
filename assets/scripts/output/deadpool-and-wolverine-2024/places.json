@@ -1,123 +1,107 @@
 [
   {
-    "name": "WADE’S APARTMENT - DINING ROOM",
-    "hour": "Evening",
+    "name": "DRIVEMAX Locker Room",
+    "hour": "DAY",
     "int_ext": "INT",
     "characters_involved": [
-      "WADE",
-      "VANESSA",
-      "HAROLD LLOYD",
-      "BLIND AL",
-      "DOPINDER",
-      "COLOSSUS",
-      "BUCK",
-      "NTW",
-      "YUKIO",
-      "SHATTERSTAR"
+      "Wade",
+      "others"
     ],
-    "plot_description": "Wade's birthday celebration where friends gather for a surprise party. The room is decorated with balloons, crepe paper, and streamers. Wade interacts with guests, including a toast and conversation about Logan (Wolverine).",
+    "plot_description": "Wade staples a toupee to his head, with comedic physicality and references to his job at Drivemax.",
     "metadata": {
-      "atmosphere": "Festive, celebratory",
-      "mood": "Happy, nostalgic",
-      "significance": "Symbolizes Wade's connection to his friends and past"
+      "atmosphere": "Comedic, surreal",
+      "mood": null,
+      "significance": "Establishes Wade's character and workplace"
     }
   },
   {
-    "name": "HERO HIDEOUT",
-    "hour": "Not specified",
+    "name": "Honda Odyssey",
+    "hour": "DAY",
     "int_ext": "EXT",
     "characters_involved": [
-      "WADE",
-      "WOLVERINE",
-      "NICEPOOL",
-      "CASSANDRA",
-      "ALIOTH"
+      "Wolverine",
+      "Deadpool"
     ],
-    "plot_description": "A hidden location where variants and survivors reside. Nicepool offers Wade a ride to the borderlands, describing the group's existence in the Void.",
+    "plot_description": "The van door falls off, causing chaos and a transition to the next scene.",
     "metadata": {
-      "atmosphere": "Mysterious, isolated",
-      "mood": "Tense, adventurous",
-      "significance": "Key location for the group's survival and plot progression"
+      "atmosphere": "Chaotic, action-packed",
+      "mood": null,
+      "significance": "Symbolizes the group's unstable situation"
     }
   },
   {
-    "name": "THE VOID - CORNFIELD",
-    "hour": "Day",
+    "name": "Hero Hideout",
+    "hour": "DAY",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Deadpool",
+      "Wolverine"
+    ],
+    "plot_description": "Deadpool awakens in a bunker, with Wolverine present. The scene includes a comedic moment with a time door.",
+    "metadata": {
+      "atmosphere": "Mysterious, semi-concealed",
+      "mood": null,
+      "significance": "Establishes the group's base of operations"
+    }
+  },
+  {
+    "name": "Peter’s Apartment",
+    "hour": "DAY",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Peter",
+      "Lemon"
+    ],
+    "plot_description": "Peter and Lemon interact in a hallway, with a time door opening. The scene includes a comedic moment with a sentient door.",
+    "metadata": {
+      "atmosphere": "Comedic, surreal",
+      "mood": null,
+      "significance": "Highlights Peter's relationship with Lemon"
+    }
+  },
+  {
+    "name": "Office",
+    "hour": "DAY",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Wade",
+      "Harold Lloyd"
+    ],
+    "plot_description": "Wade is in an office with a calendar, referencing his job interview and comedic mishaps.",
+    "metadata": {
+      "atmosphere": "Professional, comedic",
+      "mood": null,
+      "significance": "Reinforces Wade's work-related struggles"
+    }
+  },
+  {
+    "name": "Wooded Road",
+    "hour": "DAY",
     "int_ext": "EXT",
     "characters_involved": [
-      "WADE",
-      "MR. PARADOX",
-      "CAPTAIN AMERICA",
-      "IRON MAN",
-      "HAWKEYE",
-      "NATASHA",
-      "WINTER SOLDIER"
+      "Deadpool",
+      "Wolverine"
     ],
-    "plot_description": "Wade and Mr. Paradox interact in a surreal, cinematic representation of the Sacred Timeline. Classic MCU scenes play out, including battles and cameos, with Wade emotionally reacting to Captain America's presence.",
+    "plot_description": "The group travels through a wooded area, with Deadpool referencing a 'time door' and the van's malfunction.",
     "metadata": {
-      "atmosphere": "Epic, surreal",
-      "mood": "Reflective, awe-inspiring",
-      "significance": "Reveals the stakes of the Sacred Timeline and Wade's role"
+      "atmosphere": "Isolated, tense",
+      "mood": null,
+      "significance": "Sets up the group's journey and conflict"
     }
   },
   {
-    "name": "TVA - COMMAND CENTER",
+    "name": "TVA Corridor (Omitted)",
     "hour": "Not specified",
     "int_ext": "INT",
     "characters_involved": [
-      "MR. PARADOX",
-      "WADE"
+      "Deadpool",
+      "Wolverine"
     ],
-    "plot_description": "A sprawling control room where Mr. Paradox explains the TVA's role in protecting the Sacred Timeline. Wade learns about the organization's surveillance and mission.",
+    "plot_description": "A brief reference to a TVA corridor, omitted from the final script.",
     "metadata": {
-      "atmosphere": "High-tech, imposing",
-      "mood": "Authoritative, ominous",
-      "significance": "Central to the plot's exposition and conflict"
-    }
-  },
-  {
-    "name": "SUBWAY ENTRANCE",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "WADE",
-      "PETER"
-    ],
-    "plot_description": "Wade notices construction workers at a subway entrance, briefly distracted by a feeling of being watched. This occurs during a moment of introspection.",
-    "metadata": {
-      "atmosphere": "Urban, mundane",
-      "mood": "Suspicious, uneasy",
-      "significance": "Foreshadows tension or external threats"
-    }
-  },
-  {
-    "name": "WADE’S APARTMENT - HALLWAY",
-    "hour": "Evening",
-    "int_ext": "INT",
-    "characters_involved": [
-      "WADE",
-      "PETER"
-    ],
-    "plot_description": "Wade and Peter walk down the hallway outside his apartment, with Wade fiddling with his keys before entering for the surprise party.",
-    "metadata": {
-      "atmosphere": "Casual, anticipatory",
-      "mood": "Friendly, expectant",
-      "significance": "Transition point to the main celebration"
-    }
-  },
-  {
-    "name": "BICYCLE BIKE OUTSIDE WADE’S BUILDING",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "WADE",
-      "PETER"
-    ],
-    "plot_description": "Wade is distracted by a feeling of being watched while outside his building, leading to a brief interaction with Peter across the street.",
-    "metadata": {
-      "atmosphere": "Urban, quiet",
-      "mood": "Anxious, curious",
-      "significance": "Highlights Wade's vulnerability and paranoia"
+      "atmosphere": "Mysterious, bureaucratic",
+      "mood": null,
+      "significance": "Indicates a prior location in the narrative"
     }
   }
 ]

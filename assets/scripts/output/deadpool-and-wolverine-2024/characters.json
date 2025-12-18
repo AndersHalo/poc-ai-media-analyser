@@ -1,249 +1,236 @@
 [
   {
     "name": "Wade",
-    "personality": "Grateful, emotional, central to the group's dynamics. Expresses deep appreciation for his friends and family.",
-    "sentiments": "Positive, heartfelt, and reflective. Shows vulnerability and sincerity in his speech.",
+    "personality": "Grateful, sarcastic, and emotionally vulnerable. Shows growth through friendships and self-awareness.",
+    "sentiments": "Feels valued by friends, conflicted about his past, and hopeful for the future.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "The emotional anchor of the group, representing loyalty and gratitude.",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "Central character, representing the importance of community and personal growth.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Close bonds with Vanessa, Deadpool, and others."
-    }
-  },
-  {
-    "name": "Peter",
-    "personality": "Playful, legendary, and a joker. Known for his humor and eccentricity.",
-    "sentiments": "Loyal and beloved by the group, representing a sense of camaraderie.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A key figure in the Deadpool universe, embodying chaos and humor.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Friendship with Wade and others."
-    }
-  },
-  {
-    "name": "Lemon",
-    "personality": "Bold, adventurous, and determined. Ready to take on challenges.",
-    "sentiments": "Confident and driven, contributing to the group's action-oriented vibe.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A dynamic character who adds energy to the group's missions.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
-    }
-  },
-  {
-    "name": "Blind Al",
-    "personality": "Humorous, sarcastic, and a comic relief. Known for his crude humor.",
-    "sentiments": "Sarcastic and lighthearted, providing levity to the group.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A joker who balances the group's intensity with humor.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Friendship with Wade and others."
-    }
-  },
-  {
-    "name": "Vanessa",
-    "personality": "Supportive, loving, and emotionally connected to Wade.",
-    "sentiments": "Central to Wade's emotional journey, representing stability and care.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A key figure in Wade's personal life, providing emotional depth.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Deep bond with Wade."
+      "age": null,
+      "occupation": null,
+      "relationships": "Host of the birthday party, close to Deadpool, Lemon, Peter, and Vanessa."
     }
   },
   {
     "name": "Deadpool",
-    "personality": "Eccentric, humorous, and chaotic. A trickster with a love for jokes.",
-    "sentiments": "Playful and irreverent, adding chaos to the group's interactions.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "The chaotic heart of the group, representing humor and unpredictability.",
+    "personality": "Chaotic, humorous, and morally ambiguous. Uses sarcasm and violence as coping mechanisms.",
+    "sentiments": "Humorous, conflicted with Wolverine, and protective of his friends.",
+    "physical_description": "Tall, lean, with a distinctive red and black costume and a scar on his face.",
+    "looking": "Wearing his iconic Deadpool costume.",
+    "personal_opinion": "Comic relief with underlying depth, representing the struggle between chaos and responsibility.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Close bonds with Wade, Shatterstar, and others."
+      "age": null,
+      "occupation": null,
+      "relationships": "Key ally to Wade, often clashing with Wolverine but loyal to his friends."
     }
   },
   {
     "name": "Wolverine",
-    "personality": "Gruff, strong, and protective. A tough exterior with a loyal heart.",
-    "sentiments": "Dedicated to the group, showing loyalty and strength in action.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A powerful warrior who adds physical strength to the team.",
+    "personality": "Gruff, angry, and fiercely protective. Struggles with anger management and a sense of duty.",
+    "sentiments": "Angry, conflicted about his past, and determined to protect others.",
+    "physical_description": "Muscular, grey hair, and a scarred face.",
+    "looking": "Wearing a rugged, practical outfit.",
+    "personal_opinion": "A symbol of strength and loyalty, embodying the weight of his past.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Key ally to Wade, often in conflict with Deadpool but loyal to the group."
+    }
+  },
+  {
+    "name": "Lemon",
+    "personality": "Affectionate and cheerful, with a playful demeanor.",
+    "sentiments": "Happy and emotionally supportive.",
+    "physical_description": "Not specified",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A new friend to Wade, adding warmth to his social circle.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Close to Wade and Peter, showing affection for Peter."
+    }
+  },
+  {
+    "name": "Peter",
+    "personality": "Friendly and supportive, contributing to the group's dynamic.",
+    "sentiments": "Positive and engaged in the party atmosphere.",
+    "physical_description": "Not specified",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A reliable friend to Wade, reinforcing his sense of belonging.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of Wade's group of friends, close to Lemon."
+    }
+  },
+  {
+    "name": "Blind Al",
+    "personality": "Laid-back, humorous, and a source of comic relief.",
+    "sentiments": "Friendly and lighthearted.",
+    "physical_description": "Not specified",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "Adds humor to the group, providing a relaxed atmosphere.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Friend to Wade and others, contributing to the party's fun."
+    }
+  },
+  {
+    "name": "Vanessa",
+    "personality": "Caring and emotionally supportive, with a romantic connection to Wade.",
+    "sentiments": "Hopeful and affectionate.",
+    "physical_description": "Not specified",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A significant romantic interest for Wade, representing emotional growth.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Romantic partner to Wade, adding depth to his personal life."
     }
   },
   {
     "name": "Gatsby",
-    "personality": "Confident, flamboyant, and a show-off. Charismatic and bold.",
-    "sentiments": "Proud and theatrical, contributing to the group's vibrant energy.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A colorful addition to the group, representing flair and ambition.",
+    "personality": "Flamboyant, confident, and playful, with a love for attention.",
+    "sentiments": "Playful and self-assured.",
+    "physical_description": "Tall, stylish, and possibly flamboyant in appearance.",
+    "looking": "Stylish, attention-grabbing outfit.",
+    "personal_opinion": "A colorful character who enhances the party's atmosphere.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the group, known for his charisma and humor."
     }
   },
   {
     "name": "Billy",
-    "personality": "Confident, bold, and a leader. A bit of a joker with a strong presence.",
-    "sentiments": "Driven and charismatic, leading the group in action.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A natural leader who brings energy and humor to the group.",
+    "personality": "Apocalyptic but recognizable, with a complex and possibly tragic background.",
+    "sentiments": "Conflicted and introspective.",
+    "physical_description": "Grey hair, rugged appearance.",
+    "looking": "Rugged, practical attire.",
+    "personal_opinion": "A mysterious figure with a deep, unresolved past.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Key member of the group, adding depth and tension."
     }
   },
   {
     "name": "Eleven",
-    "personality": "Focused, determined, and a warrior. Loyal and disciplined.",
-    "sentiments": "Driven by purpose, contributing to the group's mission.",
+    "personality": "Determined and focused, with a strong sense of purpose.",
+    "sentiments": "Resolute and mission-driven.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A strong and reliable member of the team, representing discipline.",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A reliable and focused member of the group.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
-    }
-  },
-  {
-    "name": "Dopinder",
-    "personality": "Loyal, supportive, and a friend to Wade. Humorous and kind.",
-    "sentiments": "Devoted to Wade, adding warmth and humor to the group.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A loyal companion who balances the group's chaos with kindness.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Close bond with Wade."
-    }
-  },
-  {
-    "name": "Colossus",
-    "personality": "Calm, strong, and a protector. A gentle giant with immense power.",
-    "sentiments": "Loyal and steady, providing stability to the group.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A powerful and gentle presence, representing strength and care.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
-    }
-  },
-  {
-    "name": "Buck",
-    "personality": "Humorous, a prankster, and a joker. Light-hearted and playful.",
-    "sentiments": "Adds humor and levity to the group's interactions.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A comedic relief character who keeps the group's spirits high.",
-    "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the group, contributing to the mission's success."
     }
   },
   {
     "name": "Shatterstar",
-    "personality": "Fierce, loyal, and a warrior. Strong-willed and determined.",
-    "sentiments": "Devoted to the group, showing loyalty in action.",
+    "personality": "Fierce and battle-ready, with a warrior's spirit.",
+    "sentiments": "Conflicted but loyal to the group.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A fierce fighter who adds strength and loyalty to the team.",
+    "looking": "Combat-ready attire.",
+    "personal_opinion": "A strong ally with combat expertise and a complex past.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the group, adding combat strength."
     }
   },
   {
-    "name": "Dogpool",
-    "personality": "Eccentric, humorous, and a comedic variant of Deadpool.",
-    "sentiments": "Playful and chaotic, contributing to the group's humor.",
+    "name": "Dopey",
+    "personality": "Humorous and lighthearted, providing comedic relief.",
+    "sentiments": "Playful and carefree.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A comedic twist on Deadpool, adding to the group's chaos.",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A source of humor and levity in the group.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the core team."
+      "age": null,
+      "occupation": null,
+      "relationships": "Friend to Wade and others, contributing to the party's fun."
     }
   },
   {
-    "name": "Jonathan Byers",
-    "personality": "Naive, easily flustered, and a bit of a target for jokes.",
-    "sentiments": "A minor character who adds humor through his reactions.",
-    "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A lighthearted character who provides comedic relief.",
+    "name": "Colossus",
+    "personality": "Resilient and introspective, with a personal journey of growth.",
+    "sentiments": "Reflective and determined.",
+    "physical_description": "Tall, muscular, with a strong, imposing presence.",
+    "looking": "Sturdy, practical attire.",
+    "personal_opinion": "A symbol of strength and personal transformation.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the group's interactions."
+      "age": null,
+      "occupation": null,
+      "relationships": "Key ally to Wade, representing resilience and change."
     }
   },
   {
-    "name": "Cassandra Nova",
-    "personality": "Confident, competitive, and a rival to Deadpool.",
-    "sentiments": "Challenging Deadpool, adding tension to the group's dynamics.",
+    "name": "Buck",
+    "personality": "Sarcastic and humorous, with a love for jokes.",
+    "sentiments": "Playful and lighthearted.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A rival who brings conflict and intensity to the group.",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A source of humor and camaraderie in the group.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the group's interactions."
+      "age": null,
+      "occupation": null,
+      "relationships": "Friend to Wade and others, contributing to the party's atmosphere."
     }
   },
   {
     "name": "Yukio",
-    "personality": "Tolerant, humorous, and a fan of jokes.",
-    "sentiments": "Adds a sense of humor and acceptance to the group.",
+    "personality": "Calm and composed, with a supportive nature.",
+    "sentiments": "Accepting and emotionally grounded.",
     "physical_description": "Not specified",
-    "looking": "Not specified",
-    "personal_opinion": "A laid-back character who keeps the group's spirits light.",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A supportive friend to Wade, providing stability.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Part of the group's interactions."
+      "age": null,
+      "occupation": null,
+      "relationships": "Friend to Wade, offering emotional support."
     }
   },
   {
-    "name": "NT (Not Specified)",
-    "personality": "Not specified.",
-    "sentiments": "Not specified.",
-    "physical_description": "Not specified.",
-    "looking": "Not specified.",
-    "personal_opinion": "Not specified.",
+    "name": "Jonathan Byers",
+    "personality": "Nervous and easily teased, with a sense of humor.",
+    "sentiments": "Anxious but playful.",
+    "physical_description": "Not specified",
+    "looking": "Casual attire, likely matching the party setting.",
+    "personal_opinion": "A minor character in the group's dynamic, often the target of jokes.",
     "metadata": {
-      "age": "Not specified",
-      "occupation": "Not specified",
-      "relationships": "Not specified."
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the group, interacting with Deadpool in a comedic scene."
+    }
+  },
+  {
+    "name": "Cassandra Nova",
+    "personality": "Proud and assertive, with a strong sense of self.",
+    "sentiments": "Defensive and confident.",
+    "physical_description": "Not specified",
+    "looking": "Stylish or battle-ready attire.",
+    "personal_opinion": "A complex figure in the group's dynamics, representing pride and strength.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the group, interacting with Deadpool in a tense scene."
+    }
+  },
+  {
+    "name": "Others",
+    "personality": "Not specified",
+    "sentiments": "Not specified",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "Additional characters not named in the script.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the broader group or setting."
     }
   }
 ]

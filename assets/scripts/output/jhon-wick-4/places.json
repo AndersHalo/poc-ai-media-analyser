@@ -5,150 +5,150 @@
     "int_ext": "EXT",
     "characters_involved": [
       "The Tracker",
-      "Malinois",
-      "The Tracker's Tracking Dog"
+      "Belgian Malinois"
     ],
-    "plot_description": "Bright strobe lights flash on giant billboards with Japanese text. People walk past spray-painted Hobo symbol on a billboard. The Tracker and his dog observe the symbol.",
+    "plot_description": "Bright strobe lights flash on giant billboards with Japanese advertisements. The Tracker and his dog observe a spray-painted HOBO SYMBOL on a billboard. The scene captures the chaotic, colorful atmosphere of Osaka's downtown area.",
     "metadata": {
-      "atmosphere": "Crowded cityscape with vibrant lights and chaotic sounds",
+      "atmosphere": "Cacophonous, vibrant, urban",
       "mood": null,
-      "significance": "Introduces the Tracker's mission and the Hobo symbol"
+      "significance": "Introduces the Tracker and the HOBO SYMBOL as a key plot element"
     }
   },
   {
-    "name": "Osaka Continental (Lobby)",
+    "name": "Osaka Continental",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "The Tracker",
+      "Belgian Malinois"
+    ],
+    "plot_description": "The Tracker and his dog approach massive ONYX DOORS of the Osaka Continental hotel. The building rises 20 stories into the night sky, with the Tracker observing from the street.",
+    "metadata": {
+      "atmosphere": "Elegant, imposing",
+      "mood": null,
+      "significance": "Symbolizes the Tracker's pursuit and the scale of the antagonist's presence"
+    }
+  },
+  {
+    "name": "Osaka Continental Lobby",
     "hour": "Night",
     "int_ext": "INT",
     "characters_involved": [
       "The Tracker",
-      "Malinois",
-      "Caine"
+      "Belgian Malinois"
     ],
-    "plot_description": "The Tracker waits at the rooftop garden, receiving a pager alert. Caine appears suddenly, creating tension.",
+    "plot_description": "The Tracker stands in the opulent lobby of the Osaka Continental, surrounded by guests, geishas, and servers. His old-school flip phone buzzes, signaling incoming communication.",
     "metadata": {
-      "atmosphere": "Urban skyline view with silent tension",
+      "atmosphere": "Luxurious, high-society",
       "mood": null,
-      "significance": "Key location for the Tracker's surveillance and confrontation"
+      "significance": "Highlights the Tracker's role as an observer and operator in a high-stakes environment"
     }
   },
   {
-    "name": "Place du Trocadéro",
-    "hour": "Day",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "The Marquis",
-      "Winston",
-      "John Wick"
-    ],
-    "plot_description": "Winston meets John Wick at the iconic Parisian square, discussing his mission to the Bowery King.",
-    "metadata": {
-      "atmosphere": "Historic landmark with bustling activity",
-      "mood": null,
-      "significance": "Symbolic meeting point for pivotal plot development"
-    }
-  },
-  {
-    "name": "Eiffel Tower (Radio Studio)",
-    "hour": "Night",
-    "int_ext": "INT",
-    "characters_involved": [
-      "The Marquis",
-      "Winston"
-    ],
-    "plot_description": "Winston and the Marquis discuss John Wick's mission in a radio studio with mechanical sun and water walls.",
-    "metadata": {
-      "atmosphere": "High-tech nightclub with immersive light displays",
-      "mood": null,
-      "significance": "Key location for the Marquis's strategic planning"
-    }
-  },
-  {
-    "name": "Berlin (Brandenburg Gate)",
-    "hour": "Night",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "John Wick"
-    ],
-    "plot_description": "John Wick arrives at Berlin's iconic landmark, marking his return to the city.",
-    "metadata": {
-      "atmosphere": "Urban night scene with tourist activity",
-      "mood": null,
-      "significance": "Symbolic return to a city central to his past"
-    }
-  },
-  {
-    "name": "Berlin (The Club - Hallway)",
-    "hour": "Night",
-    "int_ext": "INT",
-    "characters_involved": [
-      "John Wick",
-      "Killa",
-      "Gangsters"
-    ],
-    "plot_description": "John navigates a water maze nightclub to pursue Killa, encountering mechanical sun and water walls.",
-    "metadata": {
-      "atmosphere": "High-energy nightclub with surreal water displays",
-      "mood": null,
-      "significance": "Chase sequence showcasing John's combat skills"
-    }
-  },
-  {
-    "name": "Manhattan (The Continental - Lobby)",
+    "name": "Manhattan / The Continental Lobby",
     "hour": "Day",
     "int_ext": "INT",
     "characters_involved": [
       "Charon",
       "The Harbinger"
     ],
-    "plot_description": "The Harbinger arrives at the hotel, presenting a black sand hourglass to Charon.",
+    "plot_description": "Charon, the front desk manager, greets The Harbinger, a formidable figure in a tweed suit. The Harbinger places a black sand hourglass on the counter, signaling his arrival.",
     "metadata": {
-      "atmosphere": "Luxurious hotel lobby with formal decor",
+      "atmosphere": "Formal, tense",
       "mood": null,
-      "significance": "Introduces the Harbinger's presence and authority"
+      "significance": "Introduces The Harbinger as a major antagonist and the hourglass as a symbolic object"
     }
   },
   {
-    "name": "Manhattan (The Continental - Winston's Office)",
+    "name": "Manhattan / Office Tower Penthouse",
     "hour": "Day",
     "int_ext": "INT",
     "characters_involved": [
       "Winston",
-      "John Wick"
+      "Charon",
+      "Chidi",
+      "The Marquis"
     ],
-    "plot_description": "Winston reveals John's mission to the Bowery King, emphasizing revenge as the goal.",
+    "plot_description": "Winston, Charon, and Chidi enter a massive penthouse with a reflecting pool. The Marquis, the Sheriff of the High Table, is depicted as the undisputed law of this world.",
     "metadata": {
-      "atmosphere": "Mysterious office with historical artifacts",
+      "atmosphere": "Powerful, authoritarian",
       "mood": null,
-      "significance": "Climactic decision point for John's journey"
+      "significance": "Establishes the Marquis as the central authority and the High Table's hierarchy"
     }
   },
   {
-    "name": "Paris (Bar)",
+    "name": "Osaka Continental Rooftop Garden",
     "hour": "Night",
-    "int_ext": "EXT",
+    "int_ext": "INT",
     "characters_involved": [
-      "John Wick"
+      "The Tracker",
+      "Belgian Malinois"
     ],
-    "plot_description": "John Wick is spotted at a Paris bar, drawing attention from patrons.",
+    "plot_description": "The Tracker shares a steak with his dog on the rooftop garden, emphasizing their bond and the Tracker's routine.",
     "metadata": {
-      "atmosphere": "Café with ambient city noise",
+      "atmosphere": "Serene, elevated",
       "mood": null,
-      "significance": "Subtle indicator of John's presence in Paris"
+      "significance": "Contrasts with the tension of earlier scenes, showing the Tracker's personal life"
     }
   },
   {
-    "name": "Osaka (Suicide Girls Location)",
+    "name": "Berlin / The Club",
     "hour": "Night",
     "int_ext": "EXT",
     "characters_involved": [
       "The Tracker",
-      "Caine"
+      "Belgian Malinois"
     ],
-    "plot_description": "The Tracker receives a $24 alert, prompting a confrontation with Caine.",
+    "plot_description": "The Tracker and his dog navigate the club's interior, though specific plot details are not elaborated.",
     "metadata": {
-      "atmosphere": "Urban nightlife with hidden surveillance",
+      "atmosphere": "Unknown",
       "mood": null,
-      "significance": "Critical moment in the Tracker's mission"
+      "significance": "Implied as a location for the Tracker's operations, though details are sparse"
+    }
+  },
+  {
+    "name": "Paris / Eiffel Tower Radio Studio",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The DJ",
+      "The Marquis"
+    ],
+    "plot_description": "The DJ, with ruby red lips, broadcasts a message about Corsican friends dropping the ball, indirectly referencing the Marquis's actions.",
+    "metadata": {
+      "atmosphere": "High-energy, broadcast-style",
+      "mood": null,
+      "significance": "Serves as a communication hub for the High Table's operations"
+    }
+  },
+  {
+    "name": "Paris / Map Room",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The Marquis",
+      "Chidi"
+    ],
+    "plot_description": "The Marquis reviews a map showing John's movements and others' deaths, with the DJ's message guiding the hunt.",
+    "metadata": {
+      "atmosphere": "Tense, strategic",
+      "mood": null,
+      "significance": "Highlights the High Table's global surveillance and tracking capabilities"
+    }
+  },
+  {
+    "name": "Paris / Garage",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Chidi",
+      "Myrmidons"
+    ],
+    "plot_description": "Chidi leads Myrmidons in black BMWs to pursue John, emphasizing the High Table's military coordination.",
+    "metadata": {
+      "atmosphere": "Militaristic, urgent",
+      "mood": null,
+      "significance": "Demonstrates the High Table's enforcement of its authority"
     }
   }
 ]

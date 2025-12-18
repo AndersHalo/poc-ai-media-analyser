@@ -1,80 +1,95 @@
 [
   {
-    "name": "Sahara Desert",
-    "hour": "Night, Dawn",
+    "name": "The Desert",
+    "hour": "Night or Dawn",
     "int_ext": "EXT",
     "characters_involved": [
-      "Little Prince",
-      "Pilot",
-      "Fox",
-      "Snake"
+      "The Little Prince",
+      "The Fox",
+      "The Serpent",
+      "The Narrator"
     ],
-    "plot_description": "The Little Prince's journey through the Sahara Desert, where he meets the Pilot and the Fox. The desert is a symbol of isolation and the search for meaning. The well and the stars are key elements in this setting.",
+    "plot_description": "The Little Prince meets the Fox and the Serpent in the desert. The Fox teaches him about taming and friendship, while the Serpent is associated with the Little Prince's departure from his planet.",
     "metadata": {
-      "atmosphere": null,
+      "atmosphere": "Lonely, vast, and mysterious",
       "mood": null,
-      "significance": "Symbolizes the vastness of the universe and the Little Prince's quest for understanding. The well represents the connection between the desert and the stars."
+      "significance": "Symbolizes isolation and the journey of self-discovery"
     }
   },
   {
-    "name": "Planet (Little Prince's Home)",
-    "hour": "Not specified",
-    "int_ext": "EXT (Fictional)",
-    "characters_involved": [
-      "Little Prince",
-      "His Rose",
-      "The Fox (symbolic)"
-    ],
-    "plot_description": "The Little Prince's origin on a small, barren planet. He learns about love, responsibility, and the importance of relationships with his Rose and the Fox.",
-    "metadata": {
-      "atmosphere": null,
-      "mood": null,
-      "significance": "Represents innocence, the search for meaning, and the idea of a personal universe. The planet's harsh environment contrasts with the emotional depth of the story."
-    }
-  },
-  {
-    "name": "Garden with Roses",
-    "hour": "Day",
+    "name": "The Field of Wheat",
+    "hour": "Afternoon",
     "int_ext": "EXT",
     "characters_involved": [
-      "Little Prince",
-      "The Roses"
+      "The Fox",
+      "The Little Prince"
     ],
-    "plot_description": "The Little Prince meets the roses in a garden, where he learns about love, vanity, and the importance of caring for others. The roses symbolize his past and his emotional growth.",
+    "plot_description": "The Fox describes the Little Prince's relationship with his rose, emphasizing the importance of taming and creating bonds.",
     "metadata": {
-      "atmosphere": null,
+      "atmosphere": "Peaceful and nostalgic",
       "mood": null,
-      "significance": "Symbolizes the complexity of love and the Little Prince's journey from innocence to understanding. The garden's beauty contrasts with the roses' pride and fragility."
+      "significance": "Represents the emotional connection between the Little Prince and his rose"
     }
   },
   {
-    "name": "Pilot's House",
-    "hour": "Morning",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "Little Prince",
-      "Pilot"
-    ],
-    "plot_description": "The Little Prince is found by the Pilot in his house, marking the beginning of their friendship. The house is a place of refuge and the start of the Pilot's journey to understand the Little Prince's wisdom.",
-    "metadata": {
-      "atmosphere": null,
-      "mood": null,
-      "significance": "Represents the transition from isolation to connection. The house is a simple, human space that contrasts with the vastness of the desert and the symbolic planet."
-    }
-  },
-  {
-    "name": "The Stars",
+    "name": "The Planet",
     "hour": "Night",
-    "int_ext": "EXT (Symbolic)",
+    "int_ext": "EXT",
     "characters_involved": [
-      "Little Prince",
-      "The Pilot"
+      "The Little Prince",
+      "The Rose",
+      "The King",
+      "The Merchant",
+      "The Geographer"
     ],
-    "plot_description": "The Little Prince's fascination with the stars and his belief that they are connected to his Rose. The stars symbolize his longing for love and the universe's mysteries.",
+    "plot_description": "The Little Prince's home planet, where he interacts with various characters representing human flaws and the essence of love and responsibility.",
     "metadata": {
-      "atmosphere": null,
+      "atmosphere": "Symbolic and abstract",
       "mood": null,
-      "significance": "Symbolizes the infinite and the Little Prince's emotional connection to his Rose. The stars represent both the physical and emotional journey of the story."
+      "significance": "Embodies the Little Prince's origins and his quest for understanding"
+    }
+  },
+  {
+    "name": "The Old House",
+    "hour": "Evening",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The Narrator"
+    ],
+    "plot_description": "The narrator recalls his childhood memories of the Little Prince and begins writing the story.",
+    "metadata": {
+      "atmosphere": "Reflective and intimate",
+      "mood": null,
+      "significance": "Represents the narrator's connection to the Little Prince's journey"
+    }
+  },
+  {
+    "name": "The Star",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "The Little Prince",
+      "The Narrator"
+    ],
+    "plot_description": "The Little Prince is found under a star, symbolizing his return to Earth and the conclusion of his journey.",
+    "metadata": {
+      "atmosphere": "Mystical and celestial",
+      "mood": null,
+      "significance": "Marks the Little Prince's symbolic rebirth and the story's resolution"
+    }
+  },
+  {
+    "name": "The Library",
+    "hour": "Morning",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The Narrator"
+    ],
+    "plot_description": "The narrator writes the story of the Little Prince, reflecting on the lessons learned from his journey.",
+    "metadata": {
+      "atmosphere": "Quiet and contemplative",
+      "mood": null,
+      "significance": "Represents the creation and preservation of the story's message"
     }
   }
 ]

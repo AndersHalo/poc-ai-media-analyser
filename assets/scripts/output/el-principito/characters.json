@@ -1,132 +1,106 @@
 [
   {
     "name": "The Little Prince",
-    "personality": "Curious, innocent, kind, and philosophical. He is deeply empathetic and seeks to understand the meaning of life and love.",
-    "sentiments": "Lonely, longing for friendship, and reflective on the nature of love and responsibility.",
-    "physical_description": "Not specified in detail, but described as a small, childlike figure with a sense of wonder.",
-    "looking": "Not specified, but often depicted with a sense of innocence and simplicity.",
-    "personal_opinion": "The Little Prince represents the purity of childhood and the importance of seeing with the heart rather than the eyes.",
+    "personality": "Curious, innocent, and deeply philosophical. He is a seeker of truth and connection, often questioning the nature of love, friendship, and responsibility.",
+    "sentiments": "Lonely, longing for companionship, and reflective on the meaning of life. He embodies a sense of wonder and purity.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "The protagonist of the story, representing innocence and the journey of self-discovery. His perspective challenges adult perceptions of the world.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "Close to the Rose, the Fox, and the Pilot. His interactions with these characters drive the narrative."
-    }
-  },
-  {
-    "name": "The Rose",
-    "personality": "Proud, fragile, and emotionally complex. She is initially arrogant but later reveals vulnerability and longing.",
-    "sentiments": "Lonely, insecure, and yearning for love and understanding.",
-    "physical_description": "A single, vibrant red rose with delicate petals and thorns.",
-    "looking": "Not specified, but described as a symbol of beauty and fragility.",
-    "personal_opinion": "The Rose embodies the theme of love and the importance of nurturing relationships.",
-    "metadata": {
-      "age": null,
-      "occupation": null,
-      "relationships": "Central to the Little Prince's journey; her relationship with him is the core of the story."
+      "relationships": "Friendship with the Fox, love for the Rose, and a bond with the Narrator."
     }
   },
   {
     "name": "The Fox",
-    "personality": "Wise, philosophical, and patient. He teaches the Little Prince about love, friendship, and the importance of taming.",
-    "sentiments": "Cautious, yet deeply invested in the Little Prince's growth and understanding.",
-    "physical_description": "A golden-furred fox with a gentle demeanor.",
-    "looking": "Not specified, but described as a symbol of wisdom and companionship.",
-    "personal_opinion": "The Fox represents the idea that meaningful connections require time, care, and mutual effort.",
+    "personality": "Wise, patient, and insightful. He teaches the Little Prince about love, friendship, and the importance of taming.",
+    "sentiments": "Desires companionship and a deep connection with the Little Prince. He values the time and effort invested in relationships.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A mentor figure who imparts life lessons. His teachings emphasize the value of relationships and the uniqueness of bonds.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "Mentor to the Little Prince; his teachings shape the story's moral and thematic foundation."
+      "relationships": "Mentor to the Little Prince, forming a profound friendship."
     }
   },
   {
-    "name": "The Snake",
-    "personality": "Mysterious, enigmatic, and indifferent to the Little Prince's fate. He serves as a symbol of death and transition.",
-    "sentiments": "Neutral, detached, and focused on his own purpose.",
-    "physical_description": "A serpent with a sleek, dark body and a calm, regal presence.",
-    "looking": "Not specified, but described as a symbol of danger and transformation.",
-    "personal_opinion": "The Snake represents the inevitability of death and the cyclical nature of life.",
+    "name": "The Serpent",
+    "personality": "Mysterious, enigmatic, and symbolic of transformation. He represents the unknown and the possibility of change.",
+    "sentiments": "Neutral, serving as a catalyst for the Little Prince's journey. He embodies the idea of letting go and embracing the unknown.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A symbolic figure representing the passage of time and the inevitability of change. His role is more allegorical than literal.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "A symbolic figure who guides the Little Prince toward his final journey."
+      "relationships": "Symbolic connection to the Little Prince's departure and transformation."
     }
   },
   {
-    "name": "The Pilot",
-    "personality": "Practical, reflective, and introspective. He serves as the narrator and observer of the Little Prince's story.",
-    "sentiments": "Curious about the Little Prince's world and the meaning of his journey.",
-    "physical_description": "A grown-up man with a practical mindset, contrasting with the Little Prince's innocence.",
-    "looking": "Not specified, but described as a symbol of adulthood and the loss of childhood wonder.",
-    "personal_opinion": "The Pilot represents the human capacity for reflection and the search for meaning in life.",
+    "name": "The Narrator",
+    "personality": "Reflective, nostalgic, and introspective. He serves as the storyteller, recounting his memories of the Little Prince.",
+    "sentiments": "Sadness over the loss of the Little Prince, a desire to preserve memories, and a longing for connection.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "The voice of the reader, bridging the gap between the story and the audience. His perspective adds emotional depth to the narrative.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "The story's narrator; his interactions with the Little Prince and the desert reveal the themes of connection and loneliness."
-    }
-  },
-  {
-    "name": "The King",
-    "personality": "Authoritative yet insecure, obsessed with power and control.",
-    "sentiments": "Desperate for recognition and validation.",
-    "physical_description": "Not specified, but described as a figure of authority in the King's planet.",
-    "looking": "Not specified, but associated with the idea of power and vanity.",
-    "personal_opinion": "The King symbolizes the emptiness of unchecked authority and the need for genuine purpose.",
-    "metadata": {
-      "age": null,
-      "occupation": null,
-      "relationships": "A minor character representing the futility of power without responsibility."
+      "relationships": "Connection to the Little Prince through shared memories and a sense of loss."
     }
   },
   {
     "name": "The Geographer",
-    "personality": "Reserved, intellectual, and detached. He values knowledge and observation.",
-    "sentiments": "Focused on cataloging the world but indifferent to its inhabitants.",
-    "physical_description": "Not specified, but described as a figure of quiet wisdom.",
-    "looking": "Not specified, but associated with the pursuit of knowledge.",
-    "personal_opinion": "The Geographer represents the importance of curiosity and the dangers of intellectual detachment.",
+    "personality": "Curious, meticulous, and obsessed with knowledge. He is driven by a desire to understand the world and its mysteries.",
+    "sentiments": "A quest for knowledge and a fascination with the unknown. He represents the pursuit of understanding.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A symbol of intellectual curiosity. His role highlights the importance of exploration and discovery.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "A minor character who highlights the contrast between observation and empathy."
+      "relationships": "Encounters with the Little Prince during his journey, offering insights into the world."
+    }
+  },
+  {
+    "name": "The King",
+    "personality": "Authoritative, vain, and obsessed with power. He seeks absolute obedience and control over his subjects.",
+    "sentiments": "Desire for power and recognition, often driven by insecurity and a need for validation.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A symbol of unchecked authority and the dangers of obsession with power. His character critiques societal structures.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Encounter with the Little Prince, representing the futility of seeking control."
     }
   },
   {
     "name": "The Merchant",
-    "personality": "Obsessed with wealth and productivity, lacking emotional depth.",
-    "sentiments": "Preoccupied with counting and accumulating, with little regard for others.",
-    "physical_description": "Not specified, but described as a figure of greed.",
-    "looking": "Not specified, but associated with materialism.",
-    "personal_opinion": "The Merchant symbolizes the emptiness of materialism and the loss of human connection.",
+    "personality": "Greedy, materialistic, and consumed by wealth. He is obsessed with acquiring and counting possessions.",
+    "sentiments": "Desire for wealth and a sense of accomplishment tied to material success.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A symbol of materialism and the emptiness of pursuing wealth over meaningful connections.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "A minor character illustrating the pitfalls of self-centered ambition."
+      "relationships": "Interaction with the Little Prince, highlighting the contrast between materialism and spiritual values."
     }
   },
   {
-    "name": "The Lamplighter",
-    "personality": "Dedicated and disciplined, but trapped in a routine of obligation.",
-    "sentiments": "Resigned to his duties, with little freedom or joy.",
-    "physical_description": "Not specified, but described as a figure of diligence.",
-    "looking": "Not specified, but associated with the burden of responsibility.",
-    "personal_opinion": "The Lamplighter represents the tension between duty and personal fulfillment.",
+    "name": "The Rose",
+    "personality": "Delicate, proud, and emotionally complex. She embodies love, vulnerability, and the beauty of uniqueness.",
+    "sentiments": "Vulnerable, longing for love and recognition, and proud of her uniqueness.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A symbol of love and the fragility of relationships. Her character represents the depth of emotional connection.",
     "metadata": {
       "age": null,
       "occupation": null,
-      "relationships": "A minor character highlighting the importance of balance in life."
-    }
-  },
-  {
-    "name": "The Astronomer",
-    "personality": "Intellectual and introspective, but isolated in his pursuit of knowledge.",
-    "sentiments": "Content with his work but disconnected from the world around him.",
-    "physical_description": "Not specified, but described as a figure of quiet contemplation.",
-    "looking": "Not specified, but associated with the pursuit of cosmic understanding.",
-    "personal_opinion": "The Astronomer symbolizes the value of curiosity and the dangers of isolation.",
-    "metadata": {
-      "age": null,
-      "occupation": null,
-      "relationships": "A minor character emphasizing the importance of human connection in the quest for knowledge."
+      "relationships": "Central to the Little Prince's journey, representing his love and the lessons of responsibility."
     }
   }
 ]

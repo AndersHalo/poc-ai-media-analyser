@@ -1,0 +1,759 @@
+"""
+Fandom Analysis Agent - LangGraph Workflow
+Analyzes JSON input files to identify entertainment assets and generate comprehensive fandom descriptions.
+"""
+
+import json
+import os
+from pathlib import Path
+from typing import TypedDict, Annotated, Sequence, List, Dict, Any, Optional
+from operator import add
+from datetime import datetime
+
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_ollama import ChatOllama, OllamaEmbeddings
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_tavily import TavilySearch
+from langgraph.graph import StateGraph, END
+from langgraph.graph.message import add_messages
+from dotenv import load_dotenv
+from pydantic import BaseModel, Field
+
+# Load environment variables
+load_dotenv()
+
+# Initialize LLM
+llm = ChatOllama(model="qwen3:8b", temperature=0.5)
+
+# Initialize embeddings for context
+embeddings = OllamaEmbeddings(model="qwen3-embedding:8b")
+
+# Initialize Tavily search tool
+tavily_search = TavilySearch(max_results=5)
+
+
+# Pydantic models for structured output
+class IdentityData(BaseModel):
+    """Identity information for the fandom"""
+    core_values: List[str] = Field(description="List of core values that define the fandom")
+    symbols: str = Field(description="Key symbols, icons, or visual elements associated with the fandom")
+    self_identification: str = Field(description="How members of this fandom identify themselves (2-3 sentences)")
+
+
+class GenderDistribution(BaseModel):
+    """Gender distribution in the fandom"""
+    male: Optional[str] = Field(default="Not specified", description="Percentage or description of male members")
+    female: Optional[str] = Field(default="Not specified", description="Percentage or description of female members")
+    other: Optional[str] = Field(default="Not specified", description="Percentage or description of other/non-binary members")
+
+
+class DemographicsData(BaseModel):
+    """Demographics information for the fandom"""
+    age_ranges: List[str] = Field(description="List of age ranges that represent the fandom (e.g., '18-25', '25-35', 'all ages')")
+    geographical_distribution: List[str] = Field(description="List of regions or countries where the fandom is prominent")
+    gender_distribution: GenderDistribution = Field(description="Gender distribution breakdown")
+
+
+class InterestsData(BaseModel):
+    """Interests information for the fandom"""
+    main_topics: List[str] = Field(description="List of main topics or themes the fandom discusses")
+    favorite_eras: List[str] = Field(description="List of favorite time periods, eras, or story arcs")
+    popular_characters: List[str] = Field(description="List of popular characters within the fandom")
+    social_media: List[str] = Field(description="List of social media platforms or communities where the fandom is active")
+
+
+class MainTopicIdentification(BaseModel):
+    """Main topic/entertainment asset identification"""
+    name: str = Field(description="Name of the main entertainment asset (movie, TV show, book, game, etc.)")
+    franchise: str = Field(description="The franchise or series this asset belongs to")
+    description: str = Field(description="Brief description of what this entertainment asset is about (2-3 sentences)")
+
+
+class FandomData(BaseModel):
+    """Complete fandom description"""
+    name: str = Field(description="Name of the fandom")
+    franchise: str = Field(description="The franchise or series this fandom is about")
+    personality: str = Field(description="Overall personality and characteristics of the fandom (3-4 sentences)")
+    created_at: str = Field(description="Timestamp when this fandom description was created")
+    identity: IdentityData = Field(description="Identity information")
+    demographics: DemographicsData = Field(description="Demographics information")
+    interests: InterestsData = Field(description="Interests information")
+
+
+class FandomAnalysisState(TypedDict):
+    """State for the fandom analysis workflow"""
+    input_file_path: str  # Path to the input JSON file
+    input_data: Dict[str, Any]  # Loaded JSON data
+    main_topic: Dict[str, Any]  # Identified main topic
+    web_search_results: str  # Results from Tavily search
+    messages: Annotated[Sequence[BaseMessage], add_messages]
+    vectorstore: Any  # InMemoryVectorStore
+    identity: Dict[str, Any]  # Identity data
+    demographics: Dict[str, Any]  # Demographics data
+    interests: Dict[str, Any]  # Interests data
+    fandom_data: Dict[str, Any]  # Complete fandom data
+    output_dir: str  # Output directory path
+    current_node: str
+
+
+def read_input_file(file_path: Path) -> dict:
+    """Read JSON input file"""
+    try:
+        with open(file_path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except Exception as e:
+        raise Exception(f"Error reading JSON file {file_path}: {e}")
+
+
+def create_vectorstore_from_data(data: dict) -> InMemoryVectorStore:
+    """Create a vectorstore from input data using embeddings"""
+    print("  [Node] Creating embeddings and vectorstore...")
+    
+    # Convert JSON data to text for embedding
+    text_content = json.dumps(data, indent=2)
+    
+    # Split text into chunks
+    text_splitter = RecursiveCharacterTextSplitter(
+        chunk_size=1000,
+        chunk_overlap=200,
+        length_function=len,
+    )
+    chunks = text_splitter.split_text(text_content)
+    
+    # Create vectorstore
+    vectorstore = InMemoryVectorStore.from_texts(chunks, embeddings)
+    
+    return vectorstore
+
+
+def get_relevant_context(vectorstore: InMemoryVectorStore, query: str, k: int = 5) -> str:
+    """Retrieve relevant context from vectorstore for a query"""
+    if vectorstore is None:
+        return ""
+    
+    try:
+        docs = vectorstore.similarity_search(query, k=k)
+        context = "\n\n".join([doc.page_content for doc in docs])
+        return context
+    except Exception as e:
+        print(f"  [Warning] Error retrieving context: {e}")
+        return ""
+
+
+def initialize_fandom(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Initialize fandom processing: read JSON and create vectorstore"""
+    print("  [Node] Initializing fandom processing...")
+    
+    input_file_path = state.get("input_file_path")
+    if input_file_path is None:
+        print("  [Error] No input_file_path in state")
+        return state
+    
+    input_file = Path(input_file_path)
+    
+    # Read JSON input
+    print("  [Step] Reading JSON file...")
+    input_data = read_input_file(input_file)
+    
+    if not input_data:
+        print(f"  [X] Error: No data loaded from {input_file.name}")
+        return state
+    
+    print(f"  [OK] Loaded JSON data from {input_file.name}")
+    
+    # Create vectorstore for embeddings
+    vectorstore = create_vectorstore_from_data(input_data)
+    print("  [OK] Vectorstore created")
+    
+    return {
+        **state,
+        "input_data": input_data,
+        "vectorstore": vectorstore
+    }
+
+
+def identify_main_topic(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Identify the main entertainment asset/topic from input data"""
+    print("  [Node] Identifying main topic...")
+    
+    input_data = state.get("input_data", {})
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    # Get relevant context about the main topic
+    topic_context = get_relevant_context(vectorstore, "main topic entertainment asset movie TV show book game franchise", k=10)
+    
+    # Convert input data to readable text
+    input_text = json.dumps(input_data, indent=2)
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(MainTopicIdentification)
+    
+    prompt = f"""Analyze the following JSON data and identify the main entertainment asset (movie, TV show, book, game, etc.) that this content is about.
+
+Input Data:
+{input_text[:2000]}...
+
+Relevant context:
+{topic_context if topic_context else "No specific context found."}
+
+Identify:
+- name: The name of the main entertainment asset
+- franchise: The franchise or series this asset belongs to
+- description: A brief description of what this entertainment asset is about (2-3 sentences)
+
+If the data contains multiple topics, identify the PRIMARY or most prominent one."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        main_topic = result.model_dump()
+        
+        response_msg = HumanMessage(content=f"Identified main topic: {main_topic.get('name', 'Unknown')}")
+        messages.append(response_msg)
+        
+        print(f"  [OK] Identified main topic: {main_topic.get('name', 'Unknown')}")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to identify main topic: {e}")
+        import traceback
+        traceback.print_exc()
+        main_topic = {
+            "name": "Unknown",
+            "franchise": "Unknown",
+            "description": "Could not identify the main topic"
+        }
+        try:
+            response = llm.invoke(prompt)
+            messages.append(response)
+        except:
+            pass
+    
+    return {
+        **state,
+        "messages": messages,
+        "main_topic": main_topic,
+        "current_node": "identify_main_topic"
+    }
+
+
+def search_web_info(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Use Tavily to search for additional information about the main topic"""
+    print("  [Node] Searching web for additional information...")
+    
+    main_topic = state.get("main_topic", {})
+    topic_name = main_topic.get("name", "")
+    franchise = main_topic.get("franchise", "")
+    
+    if not topic_name or topic_name == "Unknown":
+        print("  [Warning] No valid topic name, skipping web search")
+        return {
+            **state,
+            "web_search_results": "",
+            "current_node": "search_web"
+        }
+    
+    # Create search query
+    search_query = f"{topic_name} {franchise} fandom fan community"
+    
+    try:
+        print(f"  [Step] Searching for: {search_query}")
+        search_response = tavily_search.invoke(search_query)
+        
+        # TavilySearch returns a dict with 'results' key containing the list of results
+        search_results = search_response.get("results", []) if isinstance(search_response, dict) else []
+        
+        # Format search results as text
+        web_info = []
+        for result in search_results:
+            title = result.get("title", "")
+            content = result.get("content", "")
+            url = result.get("url", "")
+            web_info.append(f"Title: {title}\nContent: {content[:500]}...\nURL: {url}\n")
+        
+        web_search_results = "\n\n".join(web_info)
+        print(f"  [OK] Retrieved {len(search_results)} search results")
+        
+    except Exception as e:
+        error_msg = str(e)
+        print(f"  [Warning] Web search failed: {error_msg}")
+        import traceback
+        print(f"  [Error Details] {traceback.format_exc()}")
+        web_search_results = f"[Web search error: {error_msg}]"
+    
+    return {
+        **state,
+        "web_search_results": web_search_results,
+        "current_node": "search_web"
+    }
+
+
+def extract_identity(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Extract identity information (core values, symbols, self-identification)"""
+    print("  [Node] Extracting identity information...")
+    
+    input_data = state.get("input_data", {})
+    main_topic = state.get("main_topic", {})
+    web_search_results = state.get("web_search_results", "")
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    # Get relevant context
+    identity_context = get_relevant_context(vectorstore, "values beliefs symbols identity community culture", k=10)
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(IdentityData)
+    
+    input_text = json.dumps(input_data, indent=2)
+    
+    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract identity information about the fandom.
+
+Input Data:
+{input_text[:2000]}...
+
+Web Search Results:
+{web_search_results[:1500] if web_search_results else "No additional web information available."}
+
+Relevant context:
+{identity_context if identity_context else "No specific context found."}
+
+Extract:
+- core_values: List of core values that define this fandom (what they believe in, what matters to them)
+- symbols: Key symbols, icons, or visual elements associated with this fandom
+- self_identification: How members of this fandom identify themselves (2-3 sentences describing their community identity)
+
+Be specific and detailed based on the available information."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        identity = result.model_dump()
+        
+        response_msg = HumanMessage(content="Extracted identity information")
+        messages.append(response_msg)
+        
+        print("  [OK] Extracted identity information")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to extract identity: {e}")
+        import traceback
+        traceback.print_exc()
+        identity = {
+            "core_values": [],
+            "symbols": "Not specified",
+            "self_identification": "Not specified"
+        }
+        try:
+            response = llm.invoke(prompt)
+            messages.append(response)
+        except:
+            pass
+    
+    return {
+        **state,
+        "messages": messages,
+        "identity": identity,
+        "current_node": "extract_identity"
+    }
+
+
+def extract_demographics(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Extract demographics information (age ranges, geographical distribution, gender)"""
+    print("  [Node] Extracting demographics information...")
+    
+    input_data = state.get("input_data", {})
+    main_topic = state.get("main_topic", {})
+    web_search_results = state.get("web_search_results", "")
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    # Get relevant context
+    demographics_context = get_relevant_context(vectorstore, "age demographics gender location geography distribution audience", k=10)
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(DemographicsData)
+    
+    input_text = json.dumps(input_data, indent=2)
+    
+    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract demographics information about the fandom.
+
+Input Data:
+{input_text[:2000]}...
+
+Web Search Results:
+{web_search_results[:1500] if web_search_results else "No additional web information available."}
+
+Relevant context:
+{demographics_context if demographics_context else "No specific context found."}
+
+Extract:
+- age_ranges: List of age ranges that represent this fandom (e.g., "18-25", "25-35", "all ages", "teens and adults")
+- geographical_distribution: List of regions or countries where this fandom is prominent
+- gender_distribution: Breakdown of gender distribution (male, female, other) - provide percentages or descriptions
+
+If specific data is not available, make reasonable inferences based on the content and topic."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        demographics = result.model_dump()
+        
+        response_msg = HumanMessage(content="Extracted demographics information")
+        messages.append(response_msg)
+        
+        print("  [OK] Extracted demographics information")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to extract demographics: {e}")
+        import traceback
+        traceback.print_exc()
+        demographics = {
+            "age_ranges": [],
+            "geographical_distribution": [],
+            "gender_distribution": {
+                "male": "Not specified",
+                "female": "Not specified",
+                "other": "Not specified"
+            }
+        }
+        try:
+            response = llm.invoke(prompt)
+            messages.append(response)
+        except:
+            pass
+    
+    return {
+        **state,
+        "messages": messages,
+        "demographics": demographics,
+        "current_node": "extract_demographics"
+    }
+
+
+def extract_interests(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Extract interests information (main topics, favorite eras, popular characters, social media)"""
+    print("  [Node] Extracting interests information...")
+    
+    input_data = state.get("input_data", {})
+    main_topic = state.get("main_topic", {})
+    web_search_results = state.get("web_search_results", "")
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    # Get relevant context
+    interests_context = get_relevant_context(vectorstore, "topics themes characters eras story arcs social media platforms", k=10)
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(InterestsData)
+    
+    input_text = json.dumps(input_data, indent=2)
+    
+    prompt = f"""Based on the following data about {main_topic.get('name', 'the entertainment asset')}, extract interests information about the fandom.
+
+Input Data:
+{input_text[:2000]}...
+
+Web Search Results:
+{web_search_results[:1500] if web_search_results else "No additional web information available."}
+
+Relevant context:
+{interests_context if interests_context else "No specific context found."}
+
+Extract:
+- main_topics: List of main topics or themes this fandom discusses (what they talk about, what interests them)
+- favorite_eras: List of favorite time periods, eras, or story arcs within the franchise
+- popular_characters: List of popular characters within this fandom
+- social_media: List of social media platforms or communities where this fandom is active (e.g., "Reddit", "Twitter", "Discord", "Tumblr")
+
+Be specific and detailed based on the available information."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        interests = result.model_dump()
+        
+        response_msg = HumanMessage(content="Extracted interests information")
+        messages.append(response_msg)
+        
+        print("  [OK] Extracted interests information")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to extract interests: {e}")
+        import traceback
+        traceback.print_exc()
+        interests = {
+            "main_topics": [],
+            "favorite_eras": [],
+            "popular_characters": [],
+            "social_media": []
+        }
+        try:
+            response = llm.invoke(prompt)
+            messages.append(response)
+        except:
+            pass
+    
+    return {
+        **state,
+        "messages": messages,
+        "interests": interests,
+        "current_node": "extract_interests"
+    }
+
+
+def generate_fandom_description(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Generate the complete fandom description combining all extracted information"""
+    print("  [Node] Generating complete fandom description...")
+    
+    main_topic = state.get("main_topic", {})
+    identity = state.get("identity", {})
+    demographics = state.get("demographics", {})
+    interests = state.get("interests", {})
+    messages = list(state.get("messages", []))
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(FandomData)
+    
+    prompt = f"""Based on the following extracted information, generate a comprehensive fandom description.
+
+Main Topic:
+- Name: {main_topic.get('name', 'Unknown')}
+- Franchise: {main_topic.get('franchise', 'Unknown')}
+- Description: {main_topic.get('description', 'No description')}
+
+Identity:
+{json.dumps(identity, indent=2)}
+
+Demographics:
+{json.dumps(demographics, indent=2)}
+
+Interests:
+{json.dumps(interests, indent=2)}
+
+Generate a complete fandom description with:
+- name: A creative name for this fandom (e.g., "Star Wars Fans", "Marvel Cinematic Universe Enthusiasts")
+- franchise: The franchise name (use the one from main topic)
+- personality: Overall personality and characteristics of this fandom (3-4 sentences describing their collective traits, behaviors, and community culture)
+- created_at: Current timestamp in ISO format
+- identity: Use the identity data provided above
+- demographics: Use the demographics data provided above
+- interests: Use the interests data provided above
+
+Make the personality description rich and detailed, capturing the essence of this fandom community."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        fandom_data = result.model_dump()
+        
+        # Set created_at to current timestamp
+        fandom_data["created_at"] = datetime.now().isoformat()
+        
+        response_msg = HumanMessage(content="Generated complete fandom description")
+        messages.append(response_msg)
+        
+        print("  [OK] Generated complete fandom description")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to generate fandom description: {e}")
+        import traceback
+        traceback.print_exc()
+        fandom_data = {
+            "name": main_topic.get("name", "Unknown") + " Fandom",
+            "franchise": main_topic.get("franchise", "Unknown"),
+            "personality": "Fandom personality not available",
+            "created_at": datetime.now().isoformat(),
+            "identity": identity,
+            "demographics": demographics,
+            "interests": interests
+        }
+        try:
+            response = llm.invoke(prompt)
+            messages.append(response)
+        except:
+            pass
+    
+    return {
+        **state,
+        "messages": messages,
+        "fandom_data": fandom_data,
+        "current_node": "generate_fandom"
+    }
+
+
+def write_fandom_file(state: FandomAnalysisState) -> FandomAnalysisState:
+    """Read fandom_data from state, convert to JSON and write to file"""
+    print("  [Node] Writing fandom description to file...")
+    
+    fandom_data = state.get("fandom_data", {})
+    input_file_path = state.get("input_file_path", "")
+    output_dir = state.get("output_dir")
+    
+    if output_dir is None:
+        print("  [Warning] No output_dir in state, skipping file write")
+        return state
+    
+    # Get input filename without extension for output filename
+    input_file = Path(input_file_path)
+    output_filename = f"{input_file.stem}_fandom.json"
+    output_path = Path(output_dir) / output_filename
+    
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    
+    # Convert Python data structure to JSON only here
+    with open(output_path, 'w', encoding='utf-8') as f:
+        json.dump(fandom_data, f, indent=2, ensure_ascii=False)
+    
+    print(f"  [OK] Written fandom description to {output_path}")
+    
+    return state
+
+
+# Subgraphs
+def create_identity_subgraph():
+    """Create a subgraph for identity extraction"""
+    identity_graph = StateGraph(FandomAnalysisState)
+    identity_graph.add_node("extract_identity", extract_identity)
+    identity_graph.set_entry_point("extract_identity")
+    identity_graph.add_edge("extract_identity", END)
+    return identity_graph.compile()
+
+
+def create_demographics_subgraph():
+    """Create a subgraph for demographics extraction"""
+    demographics_graph = StateGraph(FandomAnalysisState)
+    demographics_graph.add_node("extract_demographics", extract_demographics)
+    demographics_graph.set_entry_point("extract_demographics")
+    demographics_graph.add_edge("extract_demographics", END)
+    return demographics_graph.compile()
+
+
+def create_interests_subgraph():
+    """Create a subgraph for interests extraction"""
+    interests_graph = StateGraph(FandomAnalysisState)
+    interests_graph.add_node("extract_interests", extract_interests)
+    interests_graph.set_entry_point("extract_interests")
+    interests_graph.add_edge("extract_interests", END)
+    return interests_graph.compile()
+
+
+def create_workflow():
+    """Create the LangGraph workflow with subgraphs"""
+    workflow = StateGraph(FandomAnalysisState)
+    
+    # Create subgraphs
+    identity_subgraph = create_identity_subgraph()
+    demographics_subgraph = create_demographics_subgraph()
+    interests_subgraph = create_interests_subgraph()
+    
+    # Add initialization node
+    workflow.add_node("initialize", initialize_fandom)
+    
+    # Add main topic identification
+    workflow.add_node("identify_topic", identify_main_topic)
+    
+    # Add web search
+    workflow.add_node("search_web", search_web_info)
+    
+    # Add subgraphs as nodes
+    workflow.add_node("identity", identity_subgraph)
+    workflow.add_node("demographics", demographics_subgraph)
+    workflow.add_node("interests", interests_subgraph)
+    
+    # Add final generation and write nodes
+    workflow.add_node("generate_fandom", generate_fandom_description)
+    workflow.add_node("write_file", write_fandom_file)
+    
+    # Set entry point
+    workflow.set_entry_point("initialize")
+    
+    # Define flow: initialize -> identify_topic -> search_web -> identity (subgraph) -> demographics (subgraph) -> interests (subgraph) -> generate_fandom -> write_file -> END
+    workflow.add_edge("initialize", "identify_topic")
+    workflow.add_edge("identify_topic", "search_web")
+    workflow.add_edge("search_web", "identity")
+    workflow.add_edge("identity", "demographics")
+    workflow.add_edge("demographics", "interests")
+    workflow.add_edge("interests", "generate_fandom")
+    workflow.add_edge("generate_fandom", "write_file")
+    workflow.add_edge("write_file", END)
+    
+    return workflow.compile()
+
+
+def process_fandom_files(input_dir: Path, output_dir: Path):
+    """Process all JSON files in the input directory"""
+    input_dir = Path(input_dir)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Find all JSON files (recursively)
+    input_files = list(input_dir.glob("**/*.json"))
+    
+    if not input_files:
+        print(f"No JSON files found in {input_dir}")
+        return
+    
+    print(f"Found {len(input_files)} file(s) to process\n")
+    
+    # Create workflow
+    workflow = create_workflow()
+    
+    # Process each file
+    for i, input_file in enumerate(input_files, 1):
+        print(f"[{i}/{len(input_files)}] Processing: {input_file.name}")
+        
+        try:
+            # Initialize state
+            initial_state: FandomAnalysisState = {
+                "input_file_path": str(input_file),
+                "input_data": {},
+                "main_topic": {},
+                "web_search_results": "",
+                "messages": [],
+                "vectorstore": None,
+                "identity": {},
+                "demographics": {},
+                "interests": {},
+                "fandom_data": {},
+                "output_dir": str(output_dir),
+                "current_node": ""
+            }
+            
+            # Run workflow
+            print("\n  [Workflow] Starting fandom analysis workflow...")
+            result = workflow.invoke(initial_state)
+            
+            print(f"\n  [OK] Analysis complete:")
+            print(f"    - Main topic: {result.get('main_topic', {}).get('name', 'Unknown')}")
+            print(f"    - Fandom name: {result.get('fandom_data', {}).get('name', 'Unknown')}")
+            print(f"    - Output file: {output_dir / input_file.stem}_fandom.json\n")
+            
+        except Exception as e:
+            print(f"  [X] Error processing {input_file.name}: {e}\n")
+            import traceback
+            traceback.print_exc()
+            continue
+    
+    print("All fandom files processed!")
+
+
+def main():
+    """Main entry point"""
+    # Get paths
+    project_root = Path(__file__).parent.parent
+    input_dir = project_root / "assets" / "fandom" / "input"
+    output_dir = project_root / "assets" / "fandom" / "output"
+    
+    print("=" * 60)
+    print("Fandom Analysis Agent - LangGraph Workflow")
+    print("=" * 60)
+    print(f"Input directory: {input_dir}")
+    print(f"Output directory: {output_dir}\n")
+    
+    # Create directories if they don't exist
+    input_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Process fandom files
+    process_fandom_files(input_dir, output_dir)
+
+
+if __name__ == "__main__":
+    main()
+

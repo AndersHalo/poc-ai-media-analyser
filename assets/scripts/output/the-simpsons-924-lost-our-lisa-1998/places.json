@@ -1,59 +1,17 @@
 [
   {
-    "name": "Bus Lot with Empty Buses",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "Lisa"
-    ],
-    "plot_description": "Lisa arrives at a vast lot filled with rows of empty buses. The scene transitions to an overhead shot of a sprawling, deserted industrial area.",
-    "metadata": {
-      "atmosphere": "Desolate, industrial",
-      "mood": "Lost, disoriented",
-      "significance": null
-    }
-  },
-  {
     "name": "Industrial Area",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "Lisa"
-    ],
-    "plot_description": "Lisa wanders through a vast, deserted industrial area, searching for directions. The scene includes a Calder Stabile sculpture and a bus shelter with a map.",
-    "metadata": {
-      "atmosphere": "Empty, urban",
-      "mood": "Isolation, confusion",
-      "significance": null
-    }
-  },
-  {
-    "name": "Water Purification Plant",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "Lisa"
-    ],
-    "plot_description": "Lisa encounters a building marked 'Water Purification Plant' in the industrial area. She continues her search for the museum.",
-    "metadata": {
-      "atmosphere": "Industrial, utilitarian",
-      "mood": "Determined, frustrated",
-      "significance": null
-    }
-  },
-  {
-    "name": "Area 51",
-    "hour": "Not specified",
+    "hour": "Later",
     "int_ext": "EXT",
     "characters_involved": [
       "Lisa",
-      "Security Guard"
+      "Soldier"
     ],
-    "plot_description": "Lisa mistakenly approaches a remote military installation labeled 'Area 51'. A security guard patrols the perimeter, but she flees after misinterpreting directions.",
+    "plot_description": "Lisa is lost and stumbles upon a military base, interacting with a soldier who mentions Area 51-A.",
     "metadata": {
-      "atmosphere": "Militarized, secretive",
-      "mood": "Anxiety, humor",
-      "significance": null
+      "atmosphere": "Desolate, industrial setting",
+      "mood": null,
+      "significance": "Key location for Lisa's search for Area 51-A"
     }
   },
   {
@@ -63,13 +21,13 @@
     "characters_involved": [
       "Marge",
       "Bart",
-      "Homer"
+      "Faucet-head kid's mother"
     ],
-    "plot_description": "Marge and Bart wait in the hospital's exterior area. Homer arrives, and Bart requests industrial-strength adhesive for his glued face.",
+    "plot_description": "Marge and Bart wait in the hospital's waiting room, where the faucet-head kid's mother is also present.",
     "metadata": {
-      "atmosphere": "Clinical, chaotic",
-      "mood": "Humorous, tense",
-      "significance": null
+      "atmosphere": "Clinical, waiting area",
+      "mood": null,
+      "significance": "Introduction of the faucet-head kid's subplot"
     }
   },
   {
@@ -79,104 +37,86 @@
     "characters_involved": [
       "Marge",
       "Bart",
-      "Homer"
+      "Faucet-head kid"
     ],
-    "plot_description": "Marge and Bart wait in the hospital's waiting room. Homer retrieves a tube of glue from a drawer, which he gives to Bart.",
+    "plot_description": "Marge and Bart wait for news, while the faucet-head kid (with a faucet head) enters and interacts with them.",
     "metadata": {
-      "atmosphere": "Cluttered, mundane",
-      "mood": "Casual, comedic",
-      "significance": null
+      "atmosphere": "Crowded, tense",
+      "mood": null,
+      "significance": "Development of the glue-related subplot"
     }
   },
   {
-    "name": "Treasures of Isis Museum",
-    "hour": "Evening",
-    "int_ext": "EXT",
-    "characters_involved": [
-      "Lisa",
-      "Homer"
-    ],
-    "plot_description": "Lisa and Homer hang from a swinging arm of the Calder Stabile sculpture outside the museum. Homer jokes about the museum being closed, sparking a chase.",
-    "metadata": {
-      "atmosphere": "Artistic, surreal",
-      "mood": "Playful, chaotic",
-      "significance": null
-    }
-  },
-  {
-    "name": "Bus Shelter",
+    "name": "Riverbank",
     "hour": "Not specified",
     "int_ext": "EXT",
     "characters_involved": [
       "Lisa"
     ],
-    "plot_description": "Lisa consults a map at a bus shelter while searching for the museum. She misinterprets Russian directions and runs away.",
+    "plot_description": "Lisa attempts to cross the riverbank, interacting with a bridge and an operator's booth.",
     "metadata": {
-      "atmosphere": "Urban, utilitarian",
-      "mood": "Confused, frantic",
-      "significance": null
+      "atmosphere": "Rustic, overgrown",
+      "mood": null,
+      "significance": "Lisa's journey to the museum"
     }
   },
   {
-    "name": "Bus",
-    "hour": "Not specified",
-    "int_ext": "INT",
-    "characters_involved": [
-      "Lisa",
-      "Homer"
-    ],
-    "plot_description": "Lisa and Homer ride in a bus. Homer jokes about the museum being closed, leading to a comedic exchange.",
-    "metadata": {
-      "atmosphere": "Constricted, lively",
-      "mood": "Humorous, lighthearted",
-      "significance": null
-    }
-  },
-  {
-    "name": "Cletus's Truck",
+    "name": "Operator's Booth",
     "hour": "Not specified",
     "int_ext": "EXT",
     "characters_involved": [
-      "Lisa",
-      "Cletus",
-      "Brandine"
+      "Lisa"
     ],
-    "plot_description": "Lisa is offered a ride by Cletus in his truck, which is filled with flattened animals. She is warned about skunks and other hazards.",
+    "plot_description": "Lisa tries to navigate the bridge by interacting with the operator's booth.",
     "metadata": {
-      "atmosphere": "Rustic, chaotic",
-      "mood": "Comedic, eerie",
-      "significance": null
+      "atmosphere": "Isolated, mechanical",
+      "mood": null,
+      "significance": "Obstacle in Lisa's path to the museum"
+    }
+  },
+  {
+    "name": "Springsonian Museum",
+    "hour": "Early Evening",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "Homer",
+      "Lisa"
+    ],
+    "plot_description": "Homer and Lisa attempt to enter the museum, hanging from a Calder stabile to bypass security.",
+    "metadata": {
+      "atmosphere": "Grand, mysterious",
+      "mood": null,
+      "significance": "Key location for the Egyptian exhibit subplot"
+    }
+  },
+  {
+    "name": "Egyptian Exhibit Room",
+    "hour": "A Few Minutes Later",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Homer",
+      "Bart"
+    ],
+    "plot_description": "Homer and Bart explore the Egyptian exhibit, searching for glue and encountering a mummy.",
+    "metadata": {
+      "atmosphere": "Ancient, eerie",
+      "mood": null,
+      "significance": "Climactic development of the glue subplot"
     }
   },
   {
     "name": "Simpson House",
-    "hour": "Not specified",
+    "hour": "Later",
     "int_ext": "INT",
     "characters_involved": [
       "Marge",
-      "Lisa",
-      "Homer",
-      "Bart"
-    ],
-    "plot_description": "Marge and Lisa discuss the museum exhibit. Homer retrieves glue from a drawer, and Bart jokes about the adhesive.",
-    "metadata": {
-      "atmosphere": "Homey, cluttered",
-      "mood": "Relaxed, humorous",
-      "significance": null
-    }
-  },
-  {
-    "name": "Russian Neighborhood",
-    "hour": "Not specified",
-    "int_ext": "EXT",
-    "characters_involved": [
       "Lisa"
     ],
-    "plot_description": "Lisa navigates a Russian neighborhood with Cyrillic signs. She misinterprets a chess player's directions and runs in the wrong direction.",
+    "plot_description": "Marge and Lisa discuss the museum's exhibit, resolving the glue subplot.",
     "metadata": {
-      "atmosphere": "Cultural, bustling",
-      "mood": "Confused, comedic",
-      "significance": null
+      "atmosphere": "Homey, relaxed",
+      "mood": null,
+      "significance": "Resolution of the subplot"
     }
   }
 ]
