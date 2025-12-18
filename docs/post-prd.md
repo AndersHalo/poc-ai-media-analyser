@@ -84,6 +84,7 @@ This is a agent/workflow application designed to run in CLI. it should read json
   "opinion"
   "web_search": []
 }
+- **llm model** gpt-oss:20b
 
 **Framework Selection:**
 
