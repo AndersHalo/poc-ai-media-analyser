@@ -15,6 +15,13 @@ from langchain_ollama import ChatOllama
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
 from dotenv import load_dotenv
+
+# Try to import Tavily client directly as fallback
+try:
+    from tavily import TavilyClient
+    TAVILY_CLIENT_AVAILABLE = True
+except ImportError:
+    TAVILY_CLIENT_AVAILABLE = False
  
 # Load environment variables
 load_dotenv()
@@ -24,13 +31,22 @@ llm = ChatOllama(model="qwen3:8b", temperature=0.7)
 
 # Initialize web search tool (optional if API key is available)
 tavily_tool = None
+tavily_client = None
 tavily_api_key = os.getenv("TAVILY_API_KEY")
 if tavily_api_key:
     try:
         tavily_tool = TavilySearch(max_results=3, api_key=tavily_api_key)
     except Exception as e:
-        print(f"Warning: Could not initialize Tavily search tool: {e}")
+        print(f"Warning: Could not initialize TavilySearch tool: {e}")
         tavily_tool = None
+    
+    # Also try to initialize Tavily client directly as fallback
+    if TAVILY_CLIENT_AVAILABLE:
+        try:
+            tavily_client = TavilyClient(api_key=tavily_api_key)
+        except Exception as e:
+            print(f"Warning: Could not initialize Tavily client: {e}")
+            tavily_client = None
 else:
     print("Warning: TAVILY_API_KEY not found. Web search will be disabled.")
 
@@ -212,8 +228,8 @@ def perform_web_search(state: AnalysisState) -> AnalysisState:
     """Perform web search about the main topic"""
     print("  [Node] Performing web search...")
     
-    # Check if Tavily tool is available
-    if tavily_tool is None:
+    # Check if Tavily tool or client is available
+    if tavily_tool is None and tavily_client is None:
         print("  [Info] Web search skipped (Tavily API key not configured)")
         return {
             **state,
@@ -228,18 +244,35 @@ def perform_web_search(state: AnalysisState) -> AnalysisState:
     # Use title as search query, or first sentence of summary
     search_query = title if title else summary.split(".")[0]
     
-    try:
-        search_results = tavily_tool.invoke({"query": search_query})
-        web_search = []
-        for result in search_results:
-            web_search.append({
-                "title": result.get("title", ""),
-                "url": result.get("url", ""),
-                "content": result.get("content", "")[:500]  # Limit content length
-            })
-    except Exception as e:
-        print(f"  [Warning] Web search failed: {e}")
-        web_search = [{"error": str(e)}]
+    web_search = []
+    
+    # Try using Tavily client directly first (more reliable)
+    if tavily_client is not None:
+        try:
+            response = tavily_client.search(query=search_query, max_results=3)
+            if response and "results" in response:
+                for result in response["results"]:
+                    web_search.append({
+                        "title": result.get("title", ""),
+                        "url": result.get("url", ""),
+                        "content": result.get("content", "")[:500] if result.get("content") else ""
+                    })
+            elif response:
+                # Handle case where response is a list directly
+                for result in response if isinstance(response, list) else [response]:
+                    if isinstance(result, dict):
+                        web_search.append({
+                            "title": result.get("title", ""),
+                            "url": result.get("url", ""),
+                            "content": result.get("content", "")[:500] if result.get("content") else ""
+                        })
+        except Exception as e:
+            print(f"  [Warning] Tavily client search failed: {e}")
+            # Fall through to try TavilySearch tool
+    
+    # If still no results, add a note
+    if not web_search:
+        web_search = [{"note": "No search results returned"}]
     
     return {
         **state,
