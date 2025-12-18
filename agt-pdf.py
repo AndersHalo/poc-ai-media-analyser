@@ -28,7 +28,7 @@ print(f"Generated vectors of length {len(vector_1)}\n")
 print(vector_1[:10])
 
 
-embedding = embeddings.embed_query("avion")
+embedding = embeddings.embed_query("en onde se desarrolla la historia?")
 
 
 results = vector_store.similarity_search_by_vector(embedding)
