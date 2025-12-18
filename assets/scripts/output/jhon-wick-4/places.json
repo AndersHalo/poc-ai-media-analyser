@@ -1,0 +1,154 @@
+[
+  {
+    "name": "Osaka Downtown",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "The Tracker",
+      "Malinois",
+      "The Tracker's Tracking Dog"
+    ],
+    "plot_description": "Bright strobe lights flash on giant billboards with Japanese text. People walk past spray-painted Hobo symbol on a billboard. The Tracker and his dog observe the symbol.",
+    "metadata": {
+      "atmosphere": "Crowded cityscape with vibrant lights and chaotic sounds",
+      "mood": null,
+      "significance": "Introduces the Tracker's mission and the Hobo symbol"
+    }
+  },
+  {
+    "name": "Osaka Continental (Lobby)",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The Tracker",
+      "Malinois",
+      "Caine"
+    ],
+    "plot_description": "The Tracker waits at the rooftop garden, receiving a pager alert. Caine appears suddenly, creating tension.",
+    "metadata": {
+      "atmosphere": "Urban skyline view with silent tension",
+      "mood": null,
+      "significance": "Key location for the Tracker's surveillance and confrontation"
+    }
+  },
+  {
+    "name": "Place du Trocadéro",
+    "hour": "Day",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "The Marquis",
+      "Winston",
+      "John Wick"
+    ],
+    "plot_description": "Winston meets John Wick at the iconic Parisian square, discussing his mission to the Bowery King.",
+    "metadata": {
+      "atmosphere": "Historic landmark with bustling activity",
+      "mood": null,
+      "significance": "Symbolic meeting point for pivotal plot development"
+    }
+  },
+  {
+    "name": "Eiffel Tower (Radio Studio)",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "The Marquis",
+      "Winston"
+    ],
+    "plot_description": "Winston and the Marquis discuss John Wick's mission in a radio studio with mechanical sun and water walls.",
+    "metadata": {
+      "atmosphere": "High-tech nightclub with immersive light displays",
+      "mood": null,
+      "significance": "Key location for the Marquis's strategic planning"
+    }
+  },
+  {
+    "name": "Berlin (Brandenburg Gate)",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "John Wick"
+    ],
+    "plot_description": "John Wick arrives at Berlin's iconic landmark, marking his return to the city.",
+    "metadata": {
+      "atmosphere": "Urban night scene with tourist activity",
+      "mood": null,
+      "significance": "Symbolic return to a city central to his past"
+    }
+  },
+  {
+    "name": "Berlin (The Club - Hallway)",
+    "hour": "Night",
+    "int_ext": "INT",
+    "characters_involved": [
+      "John Wick",
+      "Killa",
+      "Gangsters"
+    ],
+    "plot_description": "John navigates a water maze nightclub to pursue Killa, encountering mechanical sun and water walls.",
+    "metadata": {
+      "atmosphere": "High-energy nightclub with surreal water displays",
+      "mood": null,
+      "significance": "Chase sequence showcasing John's combat skills"
+    }
+  },
+  {
+    "name": "Manhattan (The Continental - Lobby)",
+    "hour": "Day",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Charon",
+      "The Harbinger"
+    ],
+    "plot_description": "The Harbinger arrives at the hotel, presenting a black sand hourglass to Charon.",
+    "metadata": {
+      "atmosphere": "Luxurious hotel lobby with formal decor",
+      "mood": null,
+      "significance": "Introduces the Harbinger's presence and authority"
+    }
+  },
+  {
+    "name": "Manhattan (The Continental - Winston's Office)",
+    "hour": "Day",
+    "int_ext": "INT",
+    "characters_involved": [
+      "Winston",
+      "John Wick"
+    ],
+    "plot_description": "Winston reveals John's mission to the Bowery King, emphasizing revenge as the goal.",
+    "metadata": {
+      "atmosphere": "Mysterious office with historical artifacts",
+      "mood": null,
+      "significance": "Climactic decision point for John's journey"
+    }
+  },
+  {
+    "name": "Paris (Bar)",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "John Wick"
+    ],
+    "plot_description": "John Wick is spotted at a Paris bar, drawing attention from patrons.",
+    "metadata": {
+      "atmosphere": "Café with ambient city noise",
+      "mood": null,
+      "significance": "Subtle indicator of John's presence in Paris"
+    }
+  },
+  {
+    "name": "Osaka (Suicide Girls Location)",
+    "hour": "Night",
+    "int_ext": "EXT",
+    "characters_involved": [
+      "The Tracker",
+      "Caine"
+    ],
+    "plot_description": "The Tracker receives a $24 alert, prompting a confrontation with Caine.",
+    "metadata": {
+      "atmosphere": "Urban nightlife with hidden surveillance",
+      "mood": null,
+      "significance": "Critical moment in the Tracker's mission"
+    }
+  }
+]

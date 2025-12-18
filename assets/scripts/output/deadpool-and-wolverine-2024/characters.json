@@ -1,0 +1,249 @@
+[
+  {
+    "name": "Wade",
+    "personality": "Grateful, emotional, central to the group's dynamics. Expresses deep appreciation for his friends and family.",
+    "sentiments": "Positive, heartfelt, and reflective. Shows vulnerability and sincerity in his speech.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "The emotional anchor of the group, representing loyalty and gratitude.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Close bonds with Vanessa, Deadpool, and others."
+    }
+  },
+  {
+    "name": "Peter",
+    "personality": "Playful, legendary, and a joker. Known for his humor and eccentricity.",
+    "sentiments": "Loyal and beloved by the group, representing a sense of camaraderie.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A key figure in the Deadpool universe, embodying chaos and humor.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Friendship with Wade and others."
+    }
+  },
+  {
+    "name": "Lemon",
+    "personality": "Bold, adventurous, and determined. Ready to take on challenges.",
+    "sentiments": "Confident and driven, contributing to the group's action-oriented vibe.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A dynamic character who adds energy to the group's missions.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Blind Al",
+    "personality": "Humorous, sarcastic, and a comic relief. Known for his crude humor.",
+    "sentiments": "Sarcastic and lighthearted, providing levity to the group.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A joker who balances the group's intensity with humor.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Friendship with Wade and others."
+    }
+  },
+  {
+    "name": "Vanessa",
+    "personality": "Supportive, loving, and emotionally connected to Wade.",
+    "sentiments": "Central to Wade's emotional journey, representing stability and care.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A key figure in Wade's personal life, providing emotional depth.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Deep bond with Wade."
+    }
+  },
+  {
+    "name": "Deadpool",
+    "personality": "Eccentric, humorous, and chaotic. A trickster with a love for jokes.",
+    "sentiments": "Playful and irreverent, adding chaos to the group's interactions.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "The chaotic heart of the group, representing humor and unpredictability.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Close bonds with Wade, Shatterstar, and others."
+    }
+  },
+  {
+    "name": "Wolverine",
+    "personality": "Gruff, strong, and protective. A tough exterior with a loyal heart.",
+    "sentiments": "Dedicated to the group, showing loyalty and strength in action.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A powerful warrior who adds physical strength to the team.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Gatsby",
+    "personality": "Confident, flamboyant, and a show-off. Charismatic and bold.",
+    "sentiments": "Proud and theatrical, contributing to the group's vibrant energy.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A colorful addition to the group, representing flair and ambition.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Billy",
+    "personality": "Confident, bold, and a leader. A bit of a joker with a strong presence.",
+    "sentiments": "Driven and charismatic, leading the group in action.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A natural leader who brings energy and humor to the group.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Eleven",
+    "personality": "Focused, determined, and a warrior. Loyal and disciplined.",
+    "sentiments": "Driven by purpose, contributing to the group's mission.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A strong and reliable member of the team, representing discipline.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Dopinder",
+    "personality": "Loyal, supportive, and a friend to Wade. Humorous and kind.",
+    "sentiments": "Devoted to Wade, adding warmth and humor to the group.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A loyal companion who balances the group's chaos with kindness.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Close bond with Wade."
+    }
+  },
+  {
+    "name": "Colossus",
+    "personality": "Calm, strong, and a protector. A gentle giant with immense power.",
+    "sentiments": "Loyal and steady, providing stability to the group.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A powerful and gentle presence, representing strength and care.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Buck",
+    "personality": "Humorous, a prankster, and a joker. Light-hearted and playful.",
+    "sentiments": "Adds humor and levity to the group's interactions.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A comedic relief character who keeps the group's spirits high.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Shatterstar",
+    "personality": "Fierce, loyal, and a warrior. Strong-willed and determined.",
+    "sentiments": "Devoted to the group, showing loyalty in action.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A fierce fighter who adds strength and loyalty to the team.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Dogpool",
+    "personality": "Eccentric, humorous, and a comedic variant of Deadpool.",
+    "sentiments": "Playful and chaotic, contributing to the group's humor.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A comedic twist on Deadpool, adding to the group's chaos.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the core team."
+    }
+  },
+  {
+    "name": "Jonathan Byers",
+    "personality": "Naive, easily flustered, and a bit of a target for jokes.",
+    "sentiments": "A minor character who adds humor through his reactions.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A lighthearted character who provides comedic relief.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the group's interactions."
+    }
+  },
+  {
+    "name": "Cassandra Nova",
+    "personality": "Confident, competitive, and a rival to Deadpool.",
+    "sentiments": "Challenging Deadpool, adding tension to the group's dynamics.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A rival who brings conflict and intensity to the group.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the group's interactions."
+    }
+  },
+  {
+    "name": "Yukio",
+    "personality": "Tolerant, humorous, and a fan of jokes.",
+    "sentiments": "Adds a sense of humor and acceptance to the group.",
+    "physical_description": "Not specified",
+    "looking": "Not specified",
+    "personal_opinion": "A laid-back character who keeps the group's spirits light.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Part of the group's interactions."
+    }
+  },
+  {
+    "name": "NT (Not Specified)",
+    "personality": "Not specified.",
+    "sentiments": "Not specified.",
+    "physical_description": "Not specified.",
+    "looking": "Not specified.",
+    "personal_opinion": "Not specified.",
+    "metadata": {
+      "age": "Not specified",
+      "occupation": "Not specified",
+      "relationships": "Not specified."
+    }
+  }
+]

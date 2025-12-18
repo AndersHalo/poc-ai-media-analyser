@@ -1,0 +1,184 @@
+[
+  {
+    "name": "CHARON",
+    "personality": "Stoic, enigmatic, and serves as a gatekeeper. Likely a figure of authority or a mysterious figure at the front desk.",
+    "sentiments": "Neutral, possibly detached or cryptic.",
+    "physical_description": "Not specified, but likely a tall, imposing figure in formal attire.",
+    "looking": "Formal or ceremonial attire, possibly with a stern expression.",
+    "personal_opinion": "A mysterious figure who may hold key information or act as a guardian of the setting.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Serves as a gatekeeper for the setting, possibly interacting with other characters like THE HARBINGER or WINSTON."
+    }
+  },
+  {
+    "name": "THE HARBINGER",
+    "personality": "Authoritative, intimidating, and possibly a leader or enforcer. His presence commands respect.",
+    "sentiments": "Cold, calculating, or detached from the chaos around him.",
+    "physical_description": "Big, heavyset, and dressed in a tweed suit, suggesting a formal or intimidating presence.",
+    "looking": "Tweed suit, possibly with a stern or commanding demeanor.",
+    "personal_opinion": "A figure of power who may represent a system or organization, possibly with a hidden agenda.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Interacts with THE TRACKER, WINSTON, and other high-stakes characters."
+    }
+  },
+  {
+    "name": "WINSTON",
+    "personality": "Calm, strategic, and possibly a bureaucrat or administrator. May be involved in managing operations.",
+    "sentiments": "Resigned, determined, or focused on completing a task.",
+    "physical_description": "Not specified, but likely in a business or administrative setting.",
+    "looking": "Business attire, possibly with a focused or tired expression.",
+    "personal_opinion": "A figure who may be orchestrating events from the shadows, maintaining control over the narrative.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Works with THE HARBINGER and may be involved in the broader conflict."
+    }
+  },
+  {
+    "name": "THE TRACKER",
+    "personality": "Cunning, resourceful, and possibly a gambler or strategist. May have a conflicted moral compass.",
+    "sentiments": "Conflicted, driven by personal goals or survival.",
+    "physical_description": "Not specified, but likely rugged or practical in appearance.",
+    "looking": "Casual or utilitarian clothing, possibly with a bandaged hand (as mentioned in the script).",
+    "personal_opinion": "A character who navigates high-stakes situations with calculated risk-taking.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Engages in a card game with KILLA and JOHN WICK, and owns a Tracking Dog."
+    }
+  },
+  {
+    "name": "KILLA",
+    "personality": "Ruthless, aggressive, and a gangster with a violent streak.",
+    "sentiments": "Hostile, driven by power or revenge.",
+    "physical_description": "Not specified, but likely a physical threat with a menacing presence.",
+    "looking": "Streetwear or gangster attire, possibly with a dangerous aura.",
+    "personal_opinion": "A dangerous antagonist who represents the underworld's brutality.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of a card game with THE TRACKER and JOHN WICK, possibly a rival."
+    }
+  },
+  {
+    "name": "JOHN WICK (John)",
+    "personality": "Determined, vengeful, and a skilled hitman. Struggles with a desire for peace.",
+    "sentiments": "Seeking redemption, haunted by past actions, and driven by personal vendetta.",
+    "physical_description": "Not specified, but likely lean and physically imposing.",
+    "looking": "Tactical or practical clothing, with a focus on mobility and combat readiness.",
+    "personal_opinion": "The protagonist who embodies the conflict between duty and personal morality.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Central figure interacting with THE TRACKER, KILLA, CAINE, and AKIRA."
+    }
+  },
+  {
+    "name": "CAINE",
+    "personality": "Loyal, conflicted, and possibly a former associate of JOHN WICK.",
+    "sentiments": "Guilty, protective, and torn between loyalty and personal stakes.",
+    "physical_description": "Not specified, but likely a hardened individual with a family connection (daughter).",
+    "looking": "Casual or practical attire, possibly with a somber expression.",
+    "personal_opinion": "A character who represents the personal cost of JOHN WICK's actions.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Has a daughter and is connected to JOHN WICK's past."
+    }
+  },
+  {
+    "name": "AKIRA",
+    "personality": "Tough, independent, and a skilled fighter. May have a hidden agenda.",
+    "sentiments": "Ambitious, calculating, or driven by personal vendetta.",
+    "physical_description": "Not specified, but likely physically imposing and armed.",
+    "looking": "Combat-ready attire, possibly with a weapon (gun) on hand.",
+    "personal_opinion": "A formidable rival or ally with a complex motive.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Interacts with JOHN WICK and may represent a female antagonist."
+    }
+  },
+  {
+    "name": "THE MARQUIS DE GRAMONT",
+    "personality": "Arrogant, aristocratic, and possibly a noble with a hidden agenda.",
+    "sentiments": "Condescending, manipulative, or power-hungry.",
+    "physical_description": "Not specified, but likely dressed in noble or formal attire.",
+    "looking": "Formal or aristocratic clothing, with a regal demeanor.",
+    "personal_opinion": "A figure representing old-world power and corruption.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "A noble antagonist with ties to the broader conflict."
+    }
+  },
+  {
+    "name": "THE BOWERY KING",
+    "personality": "Tough, street-smart, and a homeless person with a violent reputation.",
+    "sentiments": "Defiant, survivalist, or bitter.",
+    "physical_description": "Not specified, but likely a scruffy, hardened individual.",
+    "looking": "Tattered or makeshift clothing, with a rough appearance.",
+    "personal_opinion": "A symbol of the underbelly of the city, representing chaos and resilience.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "A minor antagonist or figure representing the streets."
+    }
+  },
+  {
+    "name": "SHIMAZU",
+    "personality": "Disciplined, militaristic, and a warrior with a retinue.",
+    "sentiments": "Duty-bound, loyal, or driven by honor.",
+    "physical_description": "Not specified, but likely a physically imposing warrior.",
+    "looking": "Military or traditional attire, with a focus on combat readiness.",
+    "personal_opinion": "A figure representing organized violence or a faction in the conflict.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of a retinue, possibly a rival or ally to other factions."
+    }
+  },
+  {
+    "name": "CHIDI",
+    "personality": "Loyal, disciplined, and part of a group (Myrmidons).",
+    "sentiments": "Dedicated, obedient, or conflicted.",
+    "physical_description": "Not specified, but likely a soldier or enforcer.",
+    "looking": "Military or tactical attire, with a focused expression.",
+    "personal_opinion": "A group member who represents the collective strength of a faction.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Part of the Myrmidons, possibly aligned with SHIMAZU."
+    }
+  },
+  {
+    "name": "THE DOG (Malinois)",
+    "personality": "Loyal, alert, and a working dog. Represents the Tracker's companion.",
+    "sentiments": "Not applicable (non-human), but serves as a tool or companion.",
+    "physical_description": "A Malinois breed, known for its agility and intelligence.",
+    "looking": "A sleek, athletic dog with a working appearance.",
+    "personal_opinion": "A symbol of the Tracker's skill and resourcefulness.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Companion to THE TRACKER, part of the Tracker's operations."
+    }
+  },
+  {
+    "name": "THE TRACKER'S TRACKING DOG",
+    "personality": "Loyal, efficient, and a working dog. Likely the same as THE DOG (Malinois).",
+    "sentiments": "Not applicable (non-human), but serves as a tool for tracking.",
+    "physical_description": "A Malinois breed, as per the script.",
+    "looking": "A sleek, athletic dog with a working appearance.",
+    "personal_opinion": "A functional tool for the Tracker's missions.",
+    "metadata": {
+      "age": null,
+      "occupation": null,
+      "relationships": "Directly tied to THE TRACKER, representing his operational capabilities."
+    }
+  }
+]
