@@ -34,7 +34,7 @@ This platform addresses a problem with platform: our application will be able to
 
 ### Project-Type Overview
 
-This is a agent/workflow application designed to run in CLI. products should be based on the final analysis from the input files and should should contain: (name, description, why_it_was_choosen). read all the files first process them and then get a finaly product analysis based on the files, consider (sentiment, context, feeling, looking, etc..)
+This is a agent/workflow application designed to run in CLI. products should be based on the final analysis from the input files. read all the files first process them and then get a finaly product analysis based on the files, do not hardcode the file names, it should be dynamic loaded and llm should be able to identify which file is, consider (sentiment, context, feeling, looking, etc..). WORKFLOW: fisrt read all the files, then analyse and create a category product list eg. cup, tshirt, pants. then look on the internet products related to each category and the context given by the files, products shoudl include (name, description, why_it_was_choosen, url). if files metion whathever that can be consider as something fandom can buy also include it. 
 
 ### Technical Architecture Considerations
 

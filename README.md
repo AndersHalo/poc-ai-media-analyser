@@ -1,5 +1,5 @@
 # installation
-use uv update to install the packages
+use uv sync to install the packages
 
 # ENV variables
 create a .env file and add the next env vars:
