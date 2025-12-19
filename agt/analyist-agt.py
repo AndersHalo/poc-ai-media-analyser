@@ -24,7 +24,7 @@ from pydantic import BaseModel, Field
 load_dotenv()
 
 # Initialize LLM
-llm = ChatOllama(model="qwen3:14b", temperature=0.5)
+llm = ChatOllama(model="qwen3:8b", temperature=0.5)
 
 # Initialize embeddings for context
 embeddings = OllamaEmbeddings(model="qwen3-embedding:8b")
@@ -69,6 +69,21 @@ class ProductCatalog(BaseModel):
     products: List[Product] = Field(description="List of products that would appeal to the fandom based on all analysis")
 
 
+class CharacterProducts(BaseModel):
+    """Products based on character analysis"""
+    products: List[Product] = Field(description="List of products based on character analysis")
+
+
+class PlaceProducts(BaseModel):
+    """Products based on place analysis"""
+    products: List[Product] = Field(description="List of products based on place analysis")
+
+
+class FandomProducts(BaseModel):
+    """Products based on fandom and post analysis"""
+    products: List[Product] = Field(description="List of products based on fandom and post analysis")
+
+
 class FileIdentification(BaseModel):
     """Identification of what a file contains"""
     file_type: str = Field(description="Type of file: 'characters', 'places', 'summary', 'posts_summary', 'fandom_summary', 'post_analysis', or 'unknown'")
@@ -90,7 +105,10 @@ class AnalystState(TypedDict):
     vectorstore: Any  # InMemoryVectorStore
     product_categories: List[Dict[str, Any]]  # Product categories (Python data structure)
     search_results_by_category: Dict[str, List[Dict[str, Any]]]  # Internet search results by category
-    product_catalog: List[Dict[str, Any]]  # Product catalog (Python data structure)
+    character_products: List[Dict[str, Any]]  # Products from character analysis (Python data structure)
+    place_products: List[Dict[str, Any]]  # Products from place analysis (Python data structure)
+    fandom_products: List[Dict[str, Any]]  # Products from fandom/post analysis (Python data structure)
+    product_catalog: Dict[str, List[Dict[str, Any]]]  # Final product catalog with structure {characters:[], places:[], fandom:[]}
     current_node: str
     output_dir: str  # Output directory path
 
@@ -286,31 +304,309 @@ def load_all_files_dynamically(state: AnalystState) -> AnalystState:
     }
 
 
-def analyze_content(state: AnalystState) -> AnalystState:
-    """Analyze all loaded content for product ideas"""
-    print("  [Node] Analyzing content (characters, places, sentiment, fandom)...")
+def analyze_characters(state: AnalystState) -> AnalystState:
+    """Analyze characters to identify products they use and suggest products based on character traits"""
+    print("  [Node] Analyzing characters for products...")
     
     script_characters = state.get("script_characters", [])
-    script_places = state.get("script_places", [])
     script_summary = state.get("script_summary", {})
-    posts_summary = state.get("posts_summary", {})
-    fandom_data = state.get("fandom_data", {})
     vectorstore = state.get("vectorstore")
     messages = list(state.get("messages", []))
     
-    # Get comprehensive context
-    context_query = "characters personality looking physical description sentiments places atmosphere mood sentiment feeling emotion context opinion public fandom interests"
-    context = get_relevant_context(vectorstore, context_query, k=20)
+    if not script_characters:
+        print("  [Warning] No characters data found")
+        return {
+            **state,
+            "character_products": [],
+            "current_node": "analyze_characters"
+        }
     
-    response_msg = HumanMessage(content=f"Analyzed {len(script_characters)} characters, {len(script_places)} places, script summary, posts summary, and fandom data")
-    messages.append(response_msg)
+    # Get relevant context for characters
+    context_query = "characters personality looking physical description sentiments context"
+    context = get_relevant_context(vectorstore, context_query, k=15)
     
-    print(f"  [OK] Content analysis complete")
+    # Prepare character data
+    characters_info = json.dumps(script_characters[:20], indent=2) if script_characters else "No characters data"
+    script_info = json.dumps(script_summary, indent=2) if script_summary else "No script summary"
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(CharacterProducts)
+    
+    prompt = f"""You are analyzing TV/cinema show characters to identify products that would appeal to the fandom based on these characters.
+
+CHARACTERS DATA:
+{characters_info[:4000]}
+
+SCRIPT SUMMARY:
+{script_info[:2000]}
+
+RELEVANT CONTEXT:
+{context[:2000] if context else "No additional context"}
+
+For each character, analyze:
+1. **Products they use**: What items, clothing, accessories, or objects are mentioned or implied in their description?
+2. **Character traits**: Personality, sentiments, physical appearance, "looking" (style/clothing), context
+3. **Web search enhancement**: Use web search to complement character descriptions and find relevant products
+
+Based on this analysis, suggest products that fans would want to buy because they relate to these characters. Consider:
+- Products that characters use or wear
+- Products that match character personality and style
+- Products that reflect character sentiments and context
+- Products that fans would buy to connect with or emulate characters
+
+Each product must include:
+- name: Product name
+- description: Detailed description (2-3 sentences)
+- why_it_was_choosen: Explanation referencing specific character traits, looking, sentiments, personality, or context (2-3 sentences)
+- url: URL to the product (use web search results when available, or create realistic example URLs)
+
+Generate 5-15 diverse products based on character analysis."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        products = result.products if hasattr(result, 'products') else []
+        
+        # Convert Pydantic models to dicts for state storage
+        character_products = [product.model_dump() for product in products]
+        
+        # Enhance with web search if available
+        if tavily_search and character_products:
+            print("  [Step] Enhancing character products with web search...")
+            for product in character_products[:5]:  # Search for top 5 products
+                product_name = product.get("name", "")
+                if product_name:
+                    try:
+                        search_query = f"{product_name} merchandise fan product"
+                        search_response = tavily_search.invoke(search_query)
+                        search_results = search_response.get("results", []) if isinstance(search_response, dict) else []
+                        if search_results and search_results[0].get("url"):
+                            product["url"] = search_results[0].get("url")
+                            print(f"    ✓ Found URL for {product_name}")
+                    except Exception as e:
+                        print(f"    [Warning] Search failed for {product_name}: {e}")
+        
+        response_msg = HumanMessage(content=f"Analyzed {len(script_characters)} characters and generated {len(character_products)} products")
+        messages.append(response_msg)
+        
+        print(f"  [OK] Generated {len(character_products)} character-based products")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to analyze characters: {e}")
+        import traceback
+        traceback.print_exc()
+        character_products = []
     
     return {
         **state,
         "messages": messages,
-        "current_node": "analyze_content"
+        "character_products": character_products,
+        "current_node": "analyze_characters"
+    }
+
+
+def analyze_places(state: AnalystState) -> AnalystState:
+    """Analyze places to identify items/things fandom can buy"""
+    print("  [Node] Analyzing places for products...")
+    
+    script_places = state.get("script_places", [])
+    script_summary = state.get("script_summary", {})
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    if not script_places:
+        print("  [Warning] No places data found")
+        return {
+            **state,
+            "place_products": [],
+            "current_node": "analyze_places"
+        }
+    
+    # Get relevant context for places
+    context_query = "places atmosphere mood location items things objects"
+    context = get_relevant_context(vectorstore, context_query, k=15)
+    
+    # Prepare place data
+    places_info = json.dumps(script_places[:20], indent=2) if script_places else "No places data"
+    script_info = json.dumps(script_summary, indent=2) if script_summary else "No script summary"
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(PlaceProducts)
+    
+    prompt = f"""You are analyzing TV/cinema show places/locations to identify products that would appeal to the fandom based on these places.
+
+PLACES DATA:
+{places_info[:4000]}
+
+SCRIPT SUMMARY:
+{script_info[:2000]}
+
+RELEVANT CONTEXT:
+{context[:2000] if context else "No additional context"}
+
+For each place, analyze:
+1. **Items/things in the place**: What objects, items, decorations, or things are mentioned or implied?
+2. **Place atmosphere**: Mood, atmosphere, style, aesthetic
+3. **Web search enhancement**: Use web search to find more information about the place and suggest relevant products
+
+Based on this analysis, suggest products that fans would want to buy because they relate to these places. Consider:
+- Items that appear in or are associated with these places
+- Products that capture the atmosphere and mood of places
+- Decorative items, collectibles, or memorabilia related to places
+- Products that fans would buy to recreate or remember these places
+
+Each product must include:
+- name: Product name
+- description: Detailed description (2-3 sentences)
+- why_it_was_choosen: Explanation referencing specific place details, atmosphere, mood, or items (2-3 sentences)
+- url: URL to the product (use web search results when available, or create realistic example URLs)
+
+Generate 5-15 diverse products based on place analysis."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        products = result.products if hasattr(result, 'products') else []
+        
+        # Convert Pydantic models to dicts for state storage
+        place_products = [product.model_dump() for product in products]
+        
+        # Enhance with web search if available
+        if tavily_search and place_products:
+            print("  [Step] Enhancing place products with web search...")
+            for product in place_products[:5]:  # Search for top 5 products
+                product_name = product.get("name", "")
+                if product_name:
+                    try:
+                        search_query = f"{product_name} merchandise fan product"
+                        search_response = tavily_search.invoke(search_query)
+                        search_results = search_response.get("results", []) if isinstance(search_response, dict) else []
+                        if search_results and search_results[0].get("url"):
+                            product["url"] = search_results[0].get("url")
+                            print(f"    ✓ Found URL for {product_name}")
+                    except Exception as e:
+                        print(f"    [Warning] Search failed for {product_name}: {e}")
+        
+        response_msg = HumanMessage(content=f"Analyzed {len(script_places)} places and generated {len(place_products)} products")
+        messages.append(response_msg)
+        
+        print(f"  [OK] Generated {len(place_products)} place-based products")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to analyze places: {e}")
+        import traceback
+        traceback.print_exc()
+        place_products = []
+    
+    return {
+        **state,
+        "messages": messages,
+        "place_products": place_products,
+        "current_node": "analyze_places"
+    }
+
+
+def analyze_fandom(state: AnalystState) -> AnalystState:
+    """Analyze fandom and posts to identify which products fit best for buying"""
+    print("  [Node] Analyzing fandom and posts for products...")
+    
+    posts_summary = state.get("posts_summary", {})
+    fandom_data = state.get("fandom_data", {})
+    script_summary = state.get("script_summary", {})
+    vectorstore = state.get("vectorstore")
+    messages = list(state.get("messages", []))
+    
+    if not fandom_data and not posts_summary:
+        print("  [Warning] No fandom or posts data found")
+        return {
+            **state,
+            "fandom_products": [],
+            "current_node": "analyze_fandom"
+        }
+    
+    # Get relevant context
+    context_query = "fandom interests demographics identity public opinion sentiment posts"
+    context = get_relevant_context(vectorstore, context_query, k=15)
+    
+    # Prepare data
+    posts_info = json.dumps(posts_summary, indent=2) if posts_summary else "No posts summary"
+    fandom_info = json.dumps(fandom_data, indent=2) if fandom_data else "No fandom data"
+    script_info = json.dumps(script_summary, indent=2) if script_summary else "No script summary"
+    
+    # Use structured output LLM
+    structured_llm = llm.with_structured_output(FandomProducts)
+    
+    prompt = f"""You are analyzing fandom interests and public opinion (from posts) to identify which products would fit best for buying by the fandom.
+
+FANDOM DATA:
+{fandom_info[:3000]}
+
+POSTS SUMMARY (Public Opinion):
+{posts_info[:3000]}
+
+SCRIPT SUMMARY:
+{script_info[:2000]}
+
+RELEVANT CONTEXT:
+{context[:2000] if context else "No additional context"}
+
+Based on this analysis, identify products that would fit best for the fandom to buy. Consider:
+1. **Fandom interests**: What does the fandom care about? What are their demographics, identity, and interests?
+2. **Public opinion**: What do posts reveal about what fans want, like, or discuss?
+3. **Sentiment**: What is the overall sentiment and feeling from the fandom?
+4. **Product fit**: Which products would best match the fandom's interests and public opinion?
+
+Suggest products that:
+- Align with fandom interests and identity
+- Match what public opinion suggests fans want
+- Reflect the sentiment and feeling of the fandom
+- Would be most appealing to this specific fandom
+
+Each product must include:
+- name: Product name
+- description: Detailed description (2-3 sentences)
+- why_it_was_choosen: Explanation referencing specific fandom interests, public opinion, sentiment, or demographics (2-3 sentences)
+- url: URL to the product (use web search results when available, or create realistic example URLs)
+
+Generate 5-15 diverse products based on fandom and post analysis."""
+    
+    try:
+        result = structured_llm.invoke(prompt)
+        products = result.products if hasattr(result, 'products') else []
+        
+        # Convert Pydantic models to dicts for state storage
+        fandom_products = [product.model_dump() for product in products]
+        
+        # Enhance with web search if available
+        if tavily_search and fandom_products:
+            print("  [Step] Enhancing fandom products with web search...")
+            for product in fandom_products[:5]:  # Search for top 5 products
+                product_name = product.get("name", "")
+                if product_name:
+                    try:
+                        search_query = f"{product_name} merchandise fan product"
+                        search_response = tavily_search.invoke(search_query)
+                        search_results = search_response.get("results", []) if isinstance(search_response, dict) else []
+                        if search_results and search_results[0].get("url"):
+                            product["url"] = search_results[0].get("url")
+                            print(f"    ✓ Found URL for {product_name}")
+                    except Exception as e:
+                        print(f"    [Warning] Search failed for {product_name}: {e}")
+        
+        response_msg = HumanMessage(content=f"Analyzed fandom and posts, generated {len(fandom_products)} products")
+        messages.append(response_msg)
+        
+        print(f"  [OK] Generated {len(fandom_products)} fandom-based products")
+        
+    except Exception as e:
+        print(f"  [Error] Failed to analyze fandom: {e}")
+        import traceback
+        traceback.print_exc()
+        fandom_products = []
+    
+    return {
+        **state,
+        "messages": messages,
+        "fandom_products": fandom_products,
+        "current_node": "analyze_fandom"
     }
 
 
@@ -494,104 +790,34 @@ def search_products_for_categories(state: AnalystState) -> AnalystState:
     }
 
 
-def generate_product_catalog(state: AnalystState) -> AnalystState:
-    """Generate final product catalog based on categories and search results"""
-    print("  [Node] Generating final product catalog...")
+def combine_product_catalog(state: AnalystState) -> AnalystState:
+    """Combine all product analyses into final catalog structure"""
+    print("  [Node] Combining product analyses into final catalog...")
     
-    product_categories = state.get("product_categories", [])
-    search_results_by_category = state.get("search_results_by_category", {})
-    script_characters = state.get("script_characters", [])
-    script_places = state.get("script_places", [])
-    script_summary = state.get("script_summary", {})
-    posts_summary = state.get("posts_summary", {})
-    fandom_data = state.get("fandom_data", {})
-    vectorstore = state.get("vectorstore")
+    character_products = state.get("character_products", [])
+    place_products = state.get("place_products", [])
+    fandom_products = state.get("fandom_products", [])
     messages = list(state.get("messages", []))
     
-    # Get comprehensive context
-    context_query = "characters places sentiment feeling looking personality interests fandom products merchandise"
-    context = get_relevant_context(vectorstore, context_query, k=20)
+    # Combine into required structure: {characters:[], places:[], fandom:[]}
+    product_catalog = {
+        "characters": character_products,
+        "places": place_products,
+        "fandom": fandom_products
+    }
     
-    # Prepare data
-    characters_info = json.dumps(script_characters[:15], indent=2) if script_characters else "No characters data"
-    places_info = json.dumps(script_places[:15], indent=2) if script_places else "No places data"
-    script_info = json.dumps(script_summary, indent=2) if script_summary else "No script summary"
-    posts_info = json.dumps(posts_summary, indent=2) if posts_summary else "No posts summary"
-    fandom_info = json.dumps(fandom_data, indent=2) if fandom_data else "No fandom data"
-    categories_info = json.dumps(product_categories, indent=2) if product_categories else "No categories"
-    search_info = json.dumps(search_results_by_category, indent=2) if search_results_by_category else "No search results"
+    total_products = len(character_products) + len(place_products) + len(fandom_products)
     
-    # Use structured output LLM
-    structured_llm = llm.with_structured_output(ProductCatalog)
+    response_msg = HumanMessage(content=f"Combined {total_products} products into final catalog structure")
+    messages.append(response_msg)
     
-    prompt = f"""You are a TV/cinema show analyst creating a final product catalog for a fandom. Based on the analysis, product categories, and internet search results, generate specific products that would appeal to this fandom.
-
-CHARACTERS DATA:
-{characters_info[:3000]}
-
-PLACES DATA:
-{places_info[:2000]}
-
-SCRIPT SUMMARY:
-{script_info[:1500]}
-
-POSTS SUMMARY (Public Opinion):
-{posts_info[:1500]}
-
-FANDOM DATA:
-{fandom_info[:2000]}
-
-PRODUCT CATEGORIES:
-{categories_info[:2000]}
-
-INTERNET SEARCH RESULTS (by category):
-{search_info[:3000]}
-
-RELEVANT CONTEXT:
-{context[:2000] if context else "No additional context"}
-
-Based on this comprehensive analysis, create a product catalog. For each product:
-
-1. **Use the internet search results**: Select relevant products from the search results and use their URLs. If a search result is relevant, use it.
-2. **Create new products if needed**: If search results don't have good matches, create new product ideas based on the categories and context.
-3. **Consider all factors**: Character traits, places, sentiment, fandom interests, public opinion, plot themes.
-
-Each product must include:
-- name: A creative, appealing product name
-- description: Detailed description (2-3 sentences) of what the product is
-- why_it_was_choosen: Detailed explanation (2-3 sentences) referencing specific:
-  * Character traits, looking, sentiments, or personalities
-  * Places, atmosphere, or mood
-  * Sentiment, feeling, or public opinion
-  * Fandom interests, demographics, or identity
-  * Plot themes or core ideas
-- url: URL to the product (use URLs from search results when available, or create realistic example URLs like "https://example.com/product-name" if creating new products)
-
-Generate 10-20 diverse products across the categories. Prioritize products from search results when they match the context well."""
-    
-    try:
-        result = structured_llm.invoke(prompt)
-        products = result.products if hasattr(result, 'products') else []
-        
-        # Convert Pydantic models to dicts for state storage
-        product_catalog = [product.model_dump() for product in products]
-        
-        response_msg = HumanMessage(content=f"Generated {len(product_catalog)} products")
-        messages.append(response_msg)
-        
-        print(f"  [OK] Generated {len(product_catalog)} products")
-        
-    except Exception as e:
-        print(f"  [Error] Failed to generate product catalog: {e}")
-        import traceback
-        traceback.print_exc()
-        product_catalog = []
+    print(f"  [OK] Combined catalog: {len(character_products)} character products, {len(place_products)} place products, {len(fandom_products)} fandom products")
     
     return {
         **state,
         "messages": messages,
         "product_catalog": product_catalog,
-        "current_node": "generate_products"
+        "current_node": "combine_catalog"
     }
 
 
@@ -599,21 +825,26 @@ def write_product_catalog(state: AnalystState) -> AnalystState:
     """Write product catalog to JSON file"""
     print("  [Node] Writing product catalog to file...")
     
-    product_catalog = state.get("product_catalog", [])
+    product_catalog = state.get("product_catalog", {})
     output_dir = state.get("output_dir")
     
     if output_dir is None:
         print("  [Warning] No output_dir in state, skipping file write")
         return state
     
-    output_path = Path(output_dir) / "fandom_products.json"
+    # Output path: assets/analyst/output/product_analisis.json
+    output_path = Path(output_dir) / "output" / "product_analisis.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     
     # Convert Python data structure to JSON only here
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(product_catalog, f, indent=2, ensure_ascii=False)
     
-    print(f"  ✓ Written {len(product_catalog)} products to {output_path}")
+    total_products = len(product_catalog.get("characters", [])) + len(product_catalog.get("places", [])) + len(product_catalog.get("fandom", []))
+    print(f"  ✓ Written {total_products} products to {output_path}")
+    print(f"    - Characters: {len(product_catalog.get('characters', []))}")
+    print(f"    - Places: {len(product_catalog.get('places', []))}")
+    print(f"    - Fandom: {len(product_catalog.get('fandom', []))}")
     
     return {
         **state,
@@ -622,31 +853,31 @@ def write_product_catalog(state: AnalystState) -> AnalystState:
 
 
 # Subgraphs
-def create_analysis_subgraph():
-    """Create a subgraph for content analysis"""
-    analysis_graph = StateGraph(AnalystState)
-    analysis_graph.add_node("analyze_content", analyze_content)
-    analysis_graph.set_entry_point("analyze_content")
-    analysis_graph.add_edge("analyze_content", END)
-    return analysis_graph.compile()
+def create_character_analysis_subgraph():
+    """Create a subgraph for character analysis"""
+    character_graph = StateGraph(AnalystState)
+    character_graph.add_node("analyze_characters", analyze_characters)
+    character_graph.set_entry_point("analyze_characters")
+    character_graph.add_edge("analyze_characters", END)
+    return character_graph.compile()
 
 
-def create_category_generation_subgraph():
-    """Create a subgraph for category generation"""
-    category_graph = StateGraph(AnalystState)
-    category_graph.add_node("generate_categories", generate_product_categories)
-    category_graph.set_entry_point("generate_categories")
-    category_graph.add_edge("generate_categories", END)
-    return category_graph.compile()
+def create_place_analysis_subgraph():
+    """Create a subgraph for place analysis"""
+    place_graph = StateGraph(AnalystState)
+    place_graph.add_node("analyze_places", analyze_places)
+    place_graph.set_entry_point("analyze_places")
+    place_graph.add_edge("analyze_places", END)
+    return place_graph.compile()
 
 
-def create_product_search_subgraph():
-    """Create a subgraph for product search"""
-    search_graph = StateGraph(AnalystState)
-    search_graph.add_node("search_products", search_products_for_categories)
-    search_graph.set_entry_point("search_products")
-    search_graph.add_edge("search_products", END)
-    return search_graph.compile()
+def create_fandom_analysis_subgraph():
+    """Create a subgraph for fandom analysis"""
+    fandom_graph = StateGraph(AnalystState)
+    fandom_graph.add_node("analyze_fandom", analyze_fandom)
+    fandom_graph.set_entry_point("analyze_fandom")
+    fandom_graph.add_edge("analyze_fandom", END)
+    return fandom_graph.compile()
 
 
 def create_workflow():
@@ -654,27 +885,28 @@ def create_workflow():
     workflow = StateGraph(AnalystState)
     
     # Create subgraphs
-    analysis_subgraph = create_analysis_subgraph()
-    category_subgraph = create_category_generation_subgraph()
-    search_subgraph = create_product_search_subgraph()
+    character_subgraph = create_character_analysis_subgraph()
+    place_subgraph = create_place_analysis_subgraph()
+    fandom_subgraph = create_fandom_analysis_subgraph()
     
     # Add nodes
     workflow.add_node("load_files", load_all_files_dynamically)
-    workflow.add_node("analysis", analysis_subgraph)
-    workflow.add_node("categories", category_subgraph)
-    workflow.add_node("search", search_subgraph)
-    workflow.add_node("generate_products", generate_product_catalog)
+    workflow.add_node("analyze_characters", character_subgraph)
+    workflow.add_node("analyze_places", place_subgraph)
+    workflow.add_node("analyze_fandom", fandom_subgraph)
+    workflow.add_node("combine_catalog", combine_product_catalog)
     workflow.add_node("write_products", write_product_catalog)
     
     # Set entry point
     workflow.set_entry_point("load_files")
     
-    # Define flow: load_files -> analysis -> categories -> search -> generate_products -> write_products -> END
-    workflow.add_edge("load_files", "analysis")
-    workflow.add_edge("analysis", "categories")
-    workflow.add_edge("categories", "search")
-    workflow.add_edge("search", "generate_products")
-    workflow.add_edge("generate_products", "write_products")
+    # Define flow: 
+    # load_files -> analyze_characters -> analyze_places -> analyze_fandom -> combine_catalog -> write_products -> END
+    workflow.add_edge("load_files", "analyze_characters")
+    workflow.add_edge("analyze_characters", "analyze_places")
+    workflow.add_edge("analyze_places", "analyze_fandom")
+    workflow.add_edge("analyze_fandom", "combine_catalog")
+    workflow.add_edge("combine_catalog", "write_products")
     workflow.add_edge("write_products", END)
     
     return workflow.compile()
@@ -708,7 +940,10 @@ def process_analyst_files(input_dir: Path, asset_name: str, output_dir: Path):
         "vectorstore": None,
         "product_categories": [],
         "search_results_by_category": {},
-        "product_catalog": [],
+        "character_products": [],
+        "place_products": [],
+        "fandom_products": [],
+        "product_catalog": {},
         "current_node": "",
         "output_dir": str(output_dir)
     }
@@ -718,12 +953,16 @@ def process_analyst_files(input_dir: Path, asset_name: str, output_dir: Path):
         print("  [Workflow] Starting analyst workflow...")
         result = workflow.invoke(initial_state)
         
-        product_catalog = result.get('product_catalog', [])
+        product_catalog = result.get('product_catalog', {})
         
         if product_catalog:
+            total_products = len(product_catalog.get("characters", [])) + len(product_catalog.get("places", [])) + len(product_catalog.get("fandom", []))
             print(f"\n  ✓ Analysis complete:")
-            print(f"    - Products generated: {len(product_catalog)}")
-            print(f"    - Output file: {output_dir / 'fandom_products.json'}")
+            print(f"    - Total products generated: {total_products}")
+            print(f"    - Character products: {len(product_catalog.get('characters', []))}")
+            print(f"    - Place products: {len(product_catalog.get('places', []))}")
+            print(f"    - Fandom products: {len(product_catalog.get('fandom', []))}")
+            print(f"    - Output file: {output_dir / 'output' / 'product_analisis.json'}")
         else:
             print("\n  [Warning] No products generated")
         

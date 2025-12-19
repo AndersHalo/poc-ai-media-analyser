@@ -20,7 +20,7 @@ date: "2025-12-10T19:26:57Z"
 
 ## Executive Summary
 
-This platform addresses a problem with platform: our application will be able to act as a tv, cine show analist that can match all the information provided on the input (characer list, places list, plot, post public opinion and fandom description) to create a product catalog that can be interested to buy by the fandom. this product list should be based on the fandom interest and character, places and post public opinion. input assets are under assets/analyst/{asset_name}/{file} the output should be a file under assets/analyst/fandom_products.json 
+This platform addresses a problem with platform: our application will be able to act as a tv, cine show analist that can match all the information provided on the input (characer list, places list, plot, post public opinion and fandom description) to create a product catalog that can be interested to buy by the fandom. this product list should be based on the fandom interest and character, places and post public opinion. input assets are under assets/analyst/{asset_name}/{file} the output should be a file under assets/analyst/fandom_products.json. "products" means something that someone can buy.
 
 
 ## Project Classification
@@ -34,7 +34,9 @@ This platform addresses a problem with platform: our application will be able to
 
 ### Project-Type Overview
 
-This is a agent/workflow application designed to run in CLI. products should be based on the final analysis from the input files. read all the files first process them and then get a finaly product analysis based on the files, do not hardcode the file names, it should be dynamic loaded and llm should be able to identify which file is, consider (sentiment, context, feeling, looking, etc..). WORKFLOW: fisrt read all the files, then analyse and create a category product list eg. cup, tshirt, pants. then look on the internet products related to each category and the context given by the files, products shoudl include (name, description, why_it_was_choosen, url). if files metion whathever that can be consider as something fandom can buy also include it. 
+This is a agent/workflow application designed to run in CLI. products should be based on the final analysis from the input files. read all the files first process them and then get a finaly product analysis based on the files. WORKFLOW: fisrt read all the files: for characters file identify what "products" are using, you can use web search to complement a description of the character and then use it to suggest products, take in to acount sentiments and personaliy also context. for places files identify which items or things a fandom can buy, also use webserach to search more information about the place and use it to suggest products. from fandom file and post file identify which products fit best for buying. 
+combine all of these information product in to a single files, the output file should be under assets/analyst/output/product_analisis.json. output file should contain: {characters:[], places:[], fandom:[]}
+each of the prosp should list the products given by prev analisis and each product should contain: (name, description, why_it_was_choosen, url).
 
 ### Technical Architecture Considerations
 
