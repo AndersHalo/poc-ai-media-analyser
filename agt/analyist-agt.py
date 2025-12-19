@@ -358,7 +358,7 @@ Each product must include:
 - name: Product name
 - description: Detailed description (2-3 sentences)
 - why_it_was_choosen: Explanation referencing specific character traits, looking, sentiments, personality, or context (2-3 sentences)
-- url: URL to the product (use web search results when available, or create realistic example URLs)
+- url: URL to the product (use web search results when available)
 
 Generate 5-15 diverse products based on character analysis."""
     
@@ -458,7 +458,7 @@ Each product must include:
 - name: Product name
 - description: Detailed description (2-3 sentences)
 - why_it_was_choosen: Explanation referencing specific place details, atmosphere, mood, or items (2-3 sentences)
-- url: URL to the product (use web search results when available, or create realistic example URLs)
+- url: URL to the product (use web search results when available)
 
 Generate 5-15 diverse products based on place analysis."""
     
@@ -564,7 +564,7 @@ Each product must include:
 - name: Product name
 - description: Detailed description (2-3 sentences)
 - why_it_was_choosen: Explanation referencing specific fandom interests, public opinion, sentiment, or demographics (2-3 sentences)
-- url: URL to the product (use web search results when available, or create realistic example URLs)
+- url: URL to the product (use web search results when available)
 
 Generate 5-15 diverse products based on fandom and post analysis."""
     
@@ -799,7 +799,7 @@ def combine_product_catalog(state: AnalystState) -> AnalystState:
     fandom_products = state.get("fandom_products", [])
     messages = list(state.get("messages", []))
     
-    # Combine into required structure: {characters:[], places:[], fandom:[]}
+    # Combine into required structure with new field names
     product_catalog = {
         "characters": character_products,
         "places": place_products,
@@ -840,11 +840,11 @@ def write_product_catalog(state: AnalystState) -> AnalystState:
     with open(output_path, 'w', encoding='utf-8') as f:
         json.dump(product_catalog, f, indent=2, ensure_ascii=False)
     
-    total_products = len(product_catalog.get("characters", [])) + len(product_catalog.get("places", [])) + len(product_catalog.get("fandom", []))
+    total_products = len(product_catalog.get("products used by characters", [])) + len(product_catalog.get("products or items described on the places", [])) + len(product_catalog.get("products that might be interesting by the fandom and post opinions", []))
     print(f"  ✓ Written {total_products} products to {output_path}")
-    print(f"    - Characters: {len(product_catalog.get('characters', []))}")
-    print(f"    - Places: {len(product_catalog.get('places', []))}")
-    print(f"    - Fandom: {len(product_catalog.get('fandom', []))}")
+    print(f"    - Products used by characters: {len(product_catalog.get('products used by characters', []))}")
+    print(f"    - Products or items described on the places: {len(product_catalog.get('products or items described on the places', []))}")
+    print(f"    - Products that might be interesting by the fandom and post opinions: {len(product_catalog.get('products that might be interesting by the fandom and post opinions', []))}")
     
     return {
         **state,
@@ -956,12 +956,12 @@ def process_analyst_files(input_dir: Path, asset_name: str, output_dir: Path):
         product_catalog = result.get('product_catalog', {})
         
         if product_catalog:
-            total_products = len(product_catalog.get("characters", [])) + len(product_catalog.get("places", [])) + len(product_catalog.get("fandom", []))
+            total_products = len(product_catalog.get("products used by characters", [])) + len(product_catalog.get("products or items described on the places", [])) + len(product_catalog.get("products that might be interesting by the fandom and post opinions", []))
             print(f"\n  ✓ Analysis complete:")
             print(f"    - Total products generated: {total_products}")
-            print(f"    - Character products: {len(product_catalog.get('characters', []))}")
-            print(f"    - Place products: {len(product_catalog.get('places', []))}")
-            print(f"    - Fandom products: {len(product_catalog.get('fandom', []))}")
+            print(f"    - Products used by characters: {len(product_catalog.get('products used by characters', []))}")
+            print(f"    - Products or items described on the places: {len(product_catalog.get('products or items described on the places', []))}")
+            print(f"    - Products that might be interesting by the fandom and post opinions: {len(product_catalog.get('products that might be interesting by the fandom and post opinions', []))}")
             print(f"    - Output file: {output_dir / 'output' / 'product_analisis.json'}")
         else:
             print("\n  [Warning] No products generated")
