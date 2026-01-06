@@ -4,23 +4,29 @@ Analyzes markdown text files to extract comprehensive information including cont
 """
 
 import json
+import sys
 from pathlib import Path
 from typing import TypedDict, Annotated, Sequence, List, Dict, Any, Optional
 from operator import add
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-# Initialize LLM
-llm = ChatOllama(model="qwen3:8b", temperature=0.7)
+# Add parent directory to path to import config
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import get_llm, get_embeddings, print_config_info
 
-# Initialize embeddings for context
-embeddings = OllamaEmbeddings(model="qwen3-embedding:8b")
+# Load environment variables
+load_dotenv()
+
+# Initialize LLM and embeddings using configuration
+llm = get_llm(temperature=0.7)
+embeddings = get_embeddings()
 
 
 # Pydantic models for structured output
@@ -548,6 +554,9 @@ def process_text_files(input_dir: Path, output_dir: Path):
 
 def main():
     """Main entry point"""
+    # Print configuration
+    print_config_info()
+    
     # Get paths
     project_root = Path(__file__).parent.parent
     input_dir = project_root / "assets" / "text" / "input"
