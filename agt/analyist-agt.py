@@ -5,13 +5,14 @@ based on fandom interests and character/place analysis.
 """
 
 import json
+import os
+import sys
 from pathlib import Path
 from typing import TypedDict, Annotated, Sequence, List, Dict, Any, Optional
 from operator import add
 from datetime import datetime
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_tavily import TavilySearch
@@ -20,19 +21,20 @@ from langgraph.graph.message import add_messages
 from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
+# Add parent directory to path to import config
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import get_llm, get_embeddings, print_config_info
+
 # Load environment variables
 load_dotenv()
 
-# Initialize LLM
-llm = ChatOllama(model="qwen3:8b", temperature=0.5)
-
-# Initialize embeddings for context
-embeddings = OllamaEmbeddings(model="qwen3-embedding:8b")
+# Initialize LLM and embeddings using configuration
+llm = get_llm(temperature=0.5)
+embeddings = get_embeddings()
 
 # Initialize Tavily search tool for internet product search (if API key is available)
 tavily_search = None
 try:
-    import os
     if os.getenv("TAVILY_API_KEY"):
         tavily_search = TavilySearch(max_results=5)
         print("  [Info] Tavily search initialized")
@@ -977,6 +979,9 @@ def process_analyst_files(input_dir: Path, asset_name: str, output_dir: Path):
 
 def main():
     """Main entry point"""
+    # Print configuration
+    print_config_info()
+    
     # Get paths
     project_root = Path(__file__).parent.parent
     input_dir = project_root / "assets" / "analyst"

@@ -4,18 +4,26 @@ Analyzes Reddit posts and comments to extract sentiment, personality, summary, a
 """
 
 import json
+import sys
 from pathlib import Path
 from typing import TypedDict, Annotated, Sequence, List
 from operator import add
 
 from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
-from langchain_ollama import ChatOllama
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
+from dotenv import load_dotenv
 from pydantic import BaseModel, Field
 
-# Initialize LLM
-llm = ChatOllama(model="qwen3:8b", temperature=0.7)
+# Add parent directory to path to import config
+sys.path.insert(0, str(Path(__file__).parent.parent))
+from config import get_llm, print_config_info
+
+# Load environment variables
+load_dotenv()
+
+# Initialize LLM using configuration
+llm = get_llm(temperature=0.7)
 
 
 # Pydantic models for structured output
@@ -449,6 +457,9 @@ def process_posts(posts_dir: Path, output_dir: Path):
 
 def main():
     """Main entry point"""
+    # Print configuration
+    print_config_info()
+    
     # Get paths
     project_root = Path(__file__).parent.parent
     posts_dir = project_root / "assets" / "posts"

@@ -1,12 +1,101 @@
 # Installation & requirements
 
-use uv sync to install the packages
+1. Install dependencies:
+```bash
+uv sync
+```
 
-# ENV variables
+# Configuration
 
-create a .env file and add the next env vars:
+The system supports **local models (Ollama) and cloud APIs (Gemini, OpenAI)**. Choose based on your needs.
 
-- **TAVILY_API_KEY** create a travily account and copy and paste the api key. https://www.tavily.com
+## ENV variables
+
+Create a `.env` file in the project root. Use `env.template` as reference:
+
+```bash
+cp env.template .env
+```
+
+Then configure your settings:
+
+### Option 1: Use Ollama (Local Models)
+
+**Requirements:**
+- Ollama installed and running
+- Models downloaded: `qwen3:8b` and `qwen3-embedding:8b`
+
+**Configuration in `.env`:**
+```bash
+MODEL_PROVIDER=ollama
+OLLAMA_LLM_MODEL=qwen3:8b
+OLLAMA_EMBEDDING_MODEL=qwen3-embedding:8b
+```
+
+**Setup:**
+```bash
+# Start Ollama
+ollama serve
+
+# Pull models
+ollama pull qwen3:8b
+ollama pull qwen3-embedding:8b
+```
+
+### Option 2: Use Gemini (Google API)
+
+**Requirements:**
+- Google API Key from https://makersuite.google.com/app/apikey
+
+**Configuration in `.env`:**
+```bash
+MODEL_PROVIDER=gemini
+GOOGLE_API_KEY=your_api_key_here
+GEMINI_LLM_MODEL=gemini-2.0-flash-exp
+GEMINI_EMBEDDING_MODEL=models/text-embedding-004
+```
+
+### Option 3: Use OpenAI (Recommended for production)
+
+**Requirements:**
+- OpenAI API Key from https://platform.openai.com/api-keys
+
+**Configuration in `.env`:**
+```bash
+MODEL_PROVIDER=openai
+OPENAI_API_KEY=your_api_key_here
+OPENAI_LLM_MODEL=gpt-4o-mini
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+```
+
+**Available OpenAI models:**
+- `gpt-4o` - Most capable (expensive)
+- `gpt-4o-mini` - **Recommended** (fast + cheap)
+- `gpt-4-turbo` - Previous generation
+- `gpt-3.5-turbo` - Cheaper, less capable
+
+### Optional: Tavily Search API
+
+For web search in Fandom and Analyst agents:
+
+- **TAVILY_API_KEY** - Get from https://www.tavily.com
+
+```bash
+TAVILY_API_KEY=your_tavily_key_here
+```
+
+## Testing Configuration
+
+Test your configuration before running agents:
+
+```bash
+.venv/bin/python test_config.py
+```
+
+This will verify:
+- ✓ LLM is working
+- ✓ Embeddings are working
+- ✓ Structured output is working
 
 # How to run it
 
